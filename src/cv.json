@@ -1,11 +1,11 @@
 {
   "basics": {
     "name": "Ioan Andrés Muñoz",
-    "label": "Fullstack Developer",
+    "label": "Desarrollador Fullstack",
     "image": "logo.png",
     "email": "jaguerx88@gmail.com",
     "phone": "(+57) 317-868-4451",
-    "summary": "Desarrollador Fullstack certificado con una trayectoria probada en la resolución de desafíos tecnológicos. Especializado en el diseño y ejecución de estrategias digitales efectivas.",
+    "summary": "Desarrollador Fullstack con más de 7 años construyendo aplicaciones web, desde interfaces en React hasta APIs y bases de datos. Especializado en productos SaaS, sistemas multiusuario y despliegues con Supabase, Astro y Node.js.",
     "location": {
       "city": "Pitalito",
       "countryCode": "CO",
@@ -25,7 +25,7 @@
     ]
   },
   "hero": {
-    "title": "Fullstack Developer",
+    "title": "Desarrollador Fullstack",
     "subtitle": "React · TypeScript · Node.js",
     "description": "Desarrollo aplicaciones web modernas, desde interfaces frontend hasta APIs e integración de bases de datos. Tengo experiencia construyendo productos SaaS, sistemas multiusuario y plataformas web con autenticación, gestión de roles e integraciones externas.",
     "tags": [
@@ -43,13 +43,11 @@
       "startDate": "2019-07-01",
       "endDate": null,
       "highlights": [
-        "Diseño y desarrollo de aplicaciones web utilizando React, TypeScript, Astro y Node.js, desde la definición de funcionalidades hasta su implementación y despliegue.",
-        "Construcción de plataformas SaaS con autenticación, gestión de usuarios, roles y permisos mediante Supabase Auth y Row Level Security.",
-        "Desarrollo e integración de APIs REST y servicios externos para conectar interfaces con funcionalidades backend.",
-        "Implementación de funcionalidades de suscripción y procesamiento de pagos mediante integraciones con PayPal y Stripe.",
-        "Diseño de interfaces responsivas y componentes reutilizables utilizando React y Tailwind CSS.",
-        "Desarrollo de funcionalidades server-side para procesamiento de imágenes, automatización e integración de servicios de inteligencia artificial.",
-        "Gestión de repositorios, configuración de entornos y despliegues de aplicaciones web mediante GitHub y Netlify."
+        "Diseño y desarrollo de aplicaciones web con React, TypeScript, Astro y Node.js, desde la definición de funcionalidades hasta el despliegue.",
+        "Construcción de plataformas SaaS con autenticación, roles y permisos usando Supabase Auth y Row Level Security.",
+        "Desarrollo e integración de APIs REST y servicios externos para conectar interfaces con el backend.",
+        "Implementación de suscripciones y procesamiento de pagos con PayPal y Stripe.",
+        "Gestión de repositorios, entornos y despliegues con GitHub y Netlify, incluyendo funciones server-side para imágenes, automatización e IA."
       ]
     },
     {
@@ -58,11 +56,11 @@
       "startDate": "2019-10-14",
       "endDate": "2023-01-31",
       "highlights": [
-        "Desarrollé interfaces web utilizando React y tecnologías frontend, implementando componentes reutilizables y funcionalidades orientadas a las necesidades de los usuarios.",
-        "Colaboré en la implementación y evolución de aplicaciones web, integrando interfaces con servicios y funcionalidades del backend.",
-        "Participé en la mejora de la estructura de componentes y la mantenibilidad del código.",
-        "Implementé funcionalidades interactivas y soluciones de interfaz adaptadas a diferentes dispositivos y tamaños de pantalla.",
-        "Trabajé en la resolución de incidencias y ajustes funcionales durante el desarrollo y mantenimiento de aplicaciones."
+        "Desarrollé interfaces web con React y componentes reutilizables orientados a las necesidades de los usuarios.",
+        "Colaboré en la evolución de aplicaciones web, integrando interfaces con servicios del backend.",
+        "Mejoré la estructura de componentes y la mantenibilidad del código.",
+        "Implementé funcionalidades interactivas adaptadas a distintos dispositivos y tamaños de pantalla.",
+        "Resolví incidencias y ajustes funcionales durante el desarrollo y mantenimiento."
       ]
     }
   ],

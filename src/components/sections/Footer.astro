@@ -1,25 +1,33 @@
 ---
 import { basics } from "@cv";
-const { name, image } = basics;
+const { name, image, location } = basics;
+const { city, countryCode } = location;
 ---
 
 <footer class="w-full bg-slate-950/60 backdrop-blur-xl border-t border-white/5 no-print">
-  <div class="max-w-[800px] mx-auto flex flex-col items-center gap-6 pt-12 pb-12 px-6">
+  <div class="max-w-[800px] mx-auto flex flex-col items-center gap-6 pt-10 pb-10 px-6">
     <a href="#section1" class="group flex items-center gap-3 transition-transform duration-700 ease-out hover:scale-110 hover:rotate-2 will-change-transform">
       <div class="relative" style="filter:drop-shadow(var(--logo-glow));transition:filter 0.5s">
         <div class="absolute -inset-2 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-lg blur opacity-0 group-hover:opacity-40 transition-all duration-500" style="filter:drop-shadow(var(--logo-glow-hover))"></div>
-        <img src={image} alt={name} class="relative w-14 h-14 sm:w-16 sm:h-16 object-contain" />
+        <img src={image} alt={name} width="64" height="64" loading="lazy" decoding="async" class="relative w-14 h-14 sm:w-16 sm:h-16 object-contain" />
       </div>
     </a>
-    
-    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 text-center">
-      &copy; {new Date().getFullYear()}
+
+    <nav aria-label="Navegación del pie de página">
+      <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
+        <li><a href="#section1" class="hover:text-cyan-400 transition-colors" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="#section2" class="hover:text-cyan-400 transition-colors" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="#section3" class="hover:text-cyan-400 transition-colors" data-i18n="nav.experience">Experiencia</a></li>
+        <li><a href="#section4" class="hover:text-cyan-400 transition-colors" data-i18n="nav.certifications">Certificaciones</a></li>
+        <li><a href="#section5" class="hover:text-cyan-400 transition-colors" data-i18n="nav.about">Acerca</a></li>
+        <li><a href="#section6" class="hover:text-cyan-400 transition-colors" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 text-center flex items-center gap-2">
+      <span>&copy; {new Date().getFullYear()} {name}</span>
+      <span class="text-amber-500" aria-hidden="true">•</span>
+      <span>{city}, {countryCode}</span>
     </p>
-    
-    <div class="flex gap-4 opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500">
-      <div class="w-1 h-1 bg-white rounded-full"></div>
-      <div class="w-1 h-1 bg-white rounded-full"></div>
-      <div class="w-1 h-1 bg-white rounded-full"></div>
-    </div>
   </div>
 </footer>

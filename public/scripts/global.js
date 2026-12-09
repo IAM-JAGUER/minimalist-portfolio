@@ -11,13 +11,31 @@ document.addEventListener("DOMContentLoaded", function () {
     const navLinks = document.querySelectorAll(".nav-link");
     const navMenu = document.getElementById("menu");
 
-    let sectionRects = [];
-
-    function cacheLayout() {
-      sectionRects = Array.from(sections).map(s => ({
+    function getSectionRects() {
+      return Array.from(sections).map(s => ({
         id: s.getAttribute("id"),
-        top: s.offsetTop
+        top: s.getBoundingClientRect().top + window.scrollY
       })).sort((a, b) => a.top - b.top);
+    }
+
+    function getLayoutTop(el) {
+      let top = 0;
+      let node = el;
+      while (node) {
+        top += node.offsetTop || 0;
+        node = node.offsetParent;
+      }
+      return top;
+    }
+
+    function scrollToSection(id, fallbackTop) {
+      const target = id ? document.getElementById(id) : null;
+      if (!target) {
+        window.scrollTo({ top: fallbackTop, behavior: "smooth" });
+        return;
+      }
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      window.scrollTo({ top: Math.max(0, getLayoutTop(target) - margin), behavior: "smooth" });
     }
 
     function getNavLinkRect(href) {
@@ -32,16 +50,16 @@ document.addEventListener("DOMContentLoaded", function () {
       };
     }
 
-    function getCurrentSectionId(scrollY) {
+    function getCurrentSectionId(rects, scrollY) {
       let id = "";
-      for (const s of sectionRects) {
+      for (const s of rects) {
         if (scrollY >= s.top - 200) id = s.id;
       }
       return id;
     }
 
-    function updateNavIndicator(scrollY) {
-      const currentSectionId = getCurrentSectionId(scrollY);
+    function updateNavIndicator(rects, scrollY) {
+      const currentSectionId = getCurrentSectionId(rects, scrollY);
 
       if (currentSectionId && navIndicator) {
         const targetHref = "#" + currentSectionId;
@@ -67,6 +85,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function updateNavigation(scrollY) {
+      const rects = getSectionRects();
+
       navContainer?.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
       navContainer?.classList.add("opacity-100", "translate-y-0", "pointer-events-auto");
 
@@ -78,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         scrollUpBtn?.classList.add("opacity-100", "pointer-events-auto", "scale-100");
       }
 
-      const lastSection = sectionRects[sectionRects.length - 1];
+      const lastSection = rects[rects.length - 1];
       const isAtBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 100);
       const isInLastSection = lastSection && scrollY >= lastSection.top - 300;
 
@@ -90,11 +110,12 @@ document.addEventListener("DOMContentLoaded", function () {
         scrollDownBtn?.classList.add("opacity-100", "pointer-events-auto", "scale-100");
       }
 
-      updateNavIndicator(scrollY);
+      updateNavIndicator(rects, scrollY);
     }
 
     menuToggle?.addEventListener("click", function () {
-      menuMobile?.classList.toggle("active");
+      const open = menuMobile?.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
     mobileMenuItems.forEach((item) => {
@@ -129,24 +150,25 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    window.addEventListener("resize", cacheLayout);
-    cacheLayout();
+    window.addEventListener("resize", function () {
+      updateNavigation(window.scrollY);
+    });
     updateNavigation(window.scrollY);
 
     scrollUpBtn?.addEventListener("click", () => {
       const scrollY = window.scrollY;
-      const prevSection = [...sectionRects]
+      const prevSection = [...getSectionRects()]
         .reverse()
         .find(s => s.top < scrollY - 50);
-      window.scrollTo({ top: prevSection ? prevSection.top : 0, behavior: "smooth" });
+      scrollToSection(prevSection?.id, 0);
     });
 
     scrollDownBtn?.addEventListener("click", () => {
       const scrollY = window.scrollY;
-      const nextSection = sectionRects
+      const nextSection = getSectionRects()
         .find(s => s.top > scrollY + 50);
       if (nextSection) {
-        window.scrollTo({ top: nextSection.top, behavior: "smooth" });
+        scrollToSection(nextSection.id, scrollY);
       }
     });
   });

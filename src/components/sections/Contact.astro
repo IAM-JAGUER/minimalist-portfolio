@@ -125,7 +125,7 @@ const SOCIAL_ICONS: Record<string, any> = {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex flex-col items-center justify-center gap-3 w-full py-6 bg-[#25D366]/15 border border-[#25D366]/40 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-[#25D366]/25 hover:border-[#25D366] transition-colors duration-300 shadow-xl"
+              class="group flex flex-col items-center justify-center gap-3 w-full py-6 bg-[#25D366]/15 border border-[#25D366]/40 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-[#25D366]/25 hover:border-[#25D366] hover:-translate-y-0.5 transition-all duration-300 shadow-xl"
             >
               <WhatsApp />
               <span class="text-sm font-black normal-case tracking-normal" data-i18n="contact.cta.whatsapp">WhatsApp</span>
@@ -137,10 +137,10 @@ const SOCIAL_ICONS: Record<string, any> = {
               href={`mailto:${email}?subject=${encodeURIComponent("Propuesta de proyecto")}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex flex-col items-center justify-center gap-3 w-full py-6 bg-white text-black text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-cyan-500 hover:text-white transition-colors duration-300 shadow-xl"
+              class="group flex flex-col items-center justify-center gap-3 w-full py-6 bg-white text-black text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-cyan-500 hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-xl"
             >
-              <span class="text-sm font-black normal-case tracking-normal" data-i18n="contact.cta.hire">Contratarme</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 group-hover:text-white" data-i18n="contact.cta.email">Escribir por correo</span>
+              <span class="flex items-center gap-2 text-sm font-black normal-case tracking-normal"><Mail /> <span data-i18n="contact.cta.hire">Contratarme</span></span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 group-hover:text-white transition-colors" data-i18n="contact.cta.email">Escribir por correo</span>
             </a>
           )}
           {phone && (
@@ -148,9 +148,9 @@ const SOCIAL_ICONS: Record<string, any> = {
               href={`tel:${phone}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex flex-col items-center justify-center gap-3 w-full py-6 bg-black/40 border border-white/10 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:border-cyan-500 hover:bg-cyan-600/20 transition-colors duration-300 shadow-xl"
+              class="group flex flex-col items-center justify-center gap-3 w-full py-6 bg-black/40 border border-white/10 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:border-cyan-500 hover:bg-cyan-600/20 hover:-translate-y-0.5 transition-all duration-300 shadow-xl"
             >
-              <span class="text-sm font-black normal-case tracking-normal" data-i18n="contact.cta.phone">Llamar</span>
+              <span class="flex items-center gap-2 text-sm font-black normal-case tracking-normal"><Phone /> <span data-i18n="contact.cta.phone">Llamar</span></span>
               <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">{phone}</span>
             </a>
           )}

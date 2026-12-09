@@ -5,7 +5,7 @@
     "image": "logo.png",
     "email": "jaguerx88@gmail.com",
     "phone": "(+57) 317-868-4451",
-    "summary": "Certified Fullstack Developer with a proven track record in solving technology challenges. Specialized in the design and execution of effective digital strategies.",
+    "summary": "Fullstack Developer with 7+ years building web applications, from React interfaces to APIs and databases. Specialized in SaaS products, multi-user systems, and deployments with Supabase, Astro, and Node.js.",
     "location": {
       "city": "Pitalito",
       "countryCode": "CO",
@@ -43,13 +43,11 @@
       "startDate": "2019-07-01",
       "endDate": null,
       "highlights": [
-        "Design and develop web applications with React, TypeScript, Astro, and Node.js, from feature definition to implementation and deployment.",
-        "Build SaaS platforms with authentication, user management, roles, and permissions using Supabase Auth and Row Level Security.",
-        "Develop and integrate REST APIs and external services to connect interfaces with backend functionality.",
-        "Implement subscription features and payment processing through PayPal and Stripe integrations.",
-        "Design responsive interfaces and reusable components with React and Tailwind CSS.",
-        "Develop server-side features for image processing, automation, and AI service integration.",
-        "Manage repositories, environment configuration, and web application deployments with GitHub and Netlify."
+        "Design and develop web applications with React, TypeScript, Astro, and Node.js, from feature definition to deployment.",
+        "Build SaaS platforms with authentication, roles, and permissions using Supabase Auth and Row Level Security.",
+        "Develop and integrate REST APIs and external services to connect interfaces with the backend.",
+        "Implement subscription features and payment processing with PayPal and Stripe.",
+        "Manage repositories, environments, and deployments with GitHub and Netlify, including server-side features for images, automation, and AI."
       ]
     },
     {
@@ -58,11 +56,11 @@
       "startDate": "2019-10-14",
       "endDate": "2023-01-31",
       "highlights": [
-        "Built web interfaces with React and frontend technologies, implementing reusable components and user-focused functionality.",
-        "Collaborated on the implementation and evolution of web applications, integrating interfaces with backend services and functionality.",
-        "Contributed to improving component structure and code maintainability.",
-        "Implemented interactive features and interface solutions adapted to different devices and screen sizes.",
-        "Handled bug fixes and functional adjustments during application development and maintenance."
+        "Built web interfaces with React and reusable components focused on user needs.",
+        "Collaborated on the evolution of web applications, integrating interfaces with backend services.",
+        "Improved component structure and code maintainability.",
+        "Implemented interactive features adapted to different devices and screen sizes.",
+        "Handled bug fixes and functional adjustments during development and maintenance."
       ]
     }
   ],
