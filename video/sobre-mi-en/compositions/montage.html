@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020617;
+      font-family: "Inter", sans-serif;
+    }
+    .m-shot {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    #m1 {
+      opacity: 1;
+    }
+    .m-inner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .m-inner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .m-plate {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 0 96px;
+      background: #020617;
+      border-top: 1px solid rgba(6, 182, 212, 0.6);
+    }
+    .m-name {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .m-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.28) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="montage" data-width="1920" data-height="1080">
+    <div class="m-shot" id="m1">
+      <div class="m-inner"><img src="assets/images/agendaya.webp" alt="AgendaYa" /></div>
+      <div class="m-plate">
+        <span class="m-name">AgendaYa</span>
+      </div>
+    </div>
+    <div class="m-shot" id="m2">
+      <div class="m-inner"><img src="assets/images/lingocraft.webp" alt="LingoCraft" /></div>
+      <div class="m-plate">
+        <span class="m-name">LingoCraft</span>
+      </div>
+    </div>
+    <div class="m-shot" id="m3">
+      <div class="m-inner"><img src="assets/images/defensa-ciudadela.webp" alt="Defensa de la Ciudadela" /></div>
+      <div class="m-plate">
+        <span class="m-name">Defensa de la Ciudadela</span>
+      </div>
+    </div>
+    <div class="m-shot" id="m4">
+      <div class="m-inner"><img src="assets/images/siluetapro.webp" alt="Silueta Pro" /></div>
+      <div class="m-plate">
+        <span class="m-name">Silueta Pro</span>
+      </div>
+    </div>
+    <div class="m-vignette"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const starts = [0, 0.75, 1.5, 2.25];
+
+      starts.forEach(function (start, index) {
+        const shot = "#m" + (index + 1);
+        if (index > 0) {
+          tl.fromTo(shot, { opacity: 0 }, { opacity: 1, duration: 0.001, ease: "none" }, start);
+        }
+        if (index < starts.length - 1) {
+          tl.to(shot, { opacity: 0, duration: 0.001, ease: "none" }, start + 0.75);
+        }
+        tl.fromTo(
+          shot + " .m-inner",
+          { scale: 1.05 },
+          { scale: 1, duration: 0.8, ease: "none" },
+          start,
+        );
+      });
+
+
+      window.__timelines["montage"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,60 @@
+# SPEC — Sobre mí (Ioan Andrés Muñoz)
+
+GOAL: que quien mira la sección "Acerca de mí" recuerde que Ioan es un fullstack que construye productos completos y reales, y que abra GitHub o LinkedIn.
+
+OUTPUT: HyperFrames, 1920×1080, 30 fps, 32,5 s (975 frames). Bucle silencioso.
+
+TIME: 30 fps · 975 frames.
+- montaje 0,0–3,0
+- intro 3,0–6,5
+- AgendaYa 6,5–11,5
+- LingoCraft 11,5–16,5
+- Silueta Pro 16,5–21,5
+- stack 21,5–25,0
+- mosaico + números 25,0–28,5
+- tarjeta final 28,5–32,5
+
+LOOK:
+- Suelo #020617; rejilla #06b6d4 al 6–8 % (líneas de 1 px cada 120 px, desvanecida en los bordes); viñeta negra al 20 %.
+- Tinta #ffffff; secundario #cbd5e1; terciario #94a3b8.
+- Acento único #22d3ee en eyebrows y una palabra; #06b6d4 para la franja/curtina; ámbar #f59e0b solo en los puntos del meta.
+- Inter 900 para display, Inter 700/600 para cuerpo; tracking −0,04 em en nombres; eyebrows 22 px, mayúsculas, tracking 0,3 em.
+- Tarjetas de proyecto: 1240×827 px (3:2, escala nativa de las capturas), radio 24 px, borde 1 px rgba(148,163,184,0.25), sombra 0 40px 100px rgba(0,0,0,0.55).
+- Chips de tecnología con los colores del sitio: FE #7dd3fc, BE #6ee7b7, DB #c4b5fd, INF #fcd34d, PAY #67e8f9; fondo del color al 12 %, borde al 25 %.
+- Tarjeta final: papel #f8fafc, tinta #0f172a, acento #0891b2, logo IAM real sobre papel.
+
+OBJECTS: capturas reales de AgendaYa, LingoCraft, Silueta Pro, Defensa de la Ciudadela, Ruleta de la Fortuna, Colmillo de Acero, Raid Dominion (portal y addon) y Gestor de Estudiantes; logo IAM; iconos GitHub y LinkedIn del sitio. Cero UI inventada.
+
+MOTION:
+- Entradas: expo.out/power4.out de 0,45–0,6 s; palabras con blur 8→0 px en 0,18 s, 0,07 s de separación; chips 0,06 s de stagger.
+- Salidas: 0,4–0,5 s power3.in; nunca slide-stop-slide.
+- Transiciones: zoom a la rejilla (montaje→intro), cortina cian vertical (intro→AgendaYa), fundido a suelo (AgendaYa→LingoCraft y stack→mosaico), entrada lateral (LingoCraft), inundación cian (Silueta→stack), inundación de papel (mosaico→final). Seis tipos, cada uno con causa en pantalla.
+- Paneos Ken Burns de 1,00→1,04 sobre las capturas, nunca sobre un elemento con clip.
+
+SHOTS:
+- 0,0–0,75 AgendaYa a sangre, placa sólida con nombre y "SaaS de citas"; sans escala 1,05→1,00.
+- 0,75–1,50 LingoCraft a sangre, placa "Aprendizaje de idiomas".
+- 1,50–2,25 Defensa de la Ciudadela a sangre, placa "Tower defense en Canvas".
+- 2,25–3,00 Silueta Pro a sangre; a 2,55 la rejilla del editor se superpone hasta cubrir el cuadro.
+- 3,00–6,50 intro: rejilla; eyebrow "SOBRE MÍ"; nombre en 3 palabras; rol en cian; meta "SaaS · multiusuario · despliegues"; a 6,05 una cortina cian sube y llena el cuadro.
+- 6,50–11,50 AgendaYa: la cortina sube y descubre tarjeta a la derecha (x 584, 1240×827) y columna de texto a la izquierda; nombre 92 px; línea "Citas, roles y chat en tiempo real"; chips React, TypeScript, Supabase; Ken Burns; salida fundida.
+- 11,50–16,50 LingoCraft: tarjeta a la izquierda (x 96, 1180×787), texto a la derecha; línea "Idiomas con XP, roles y suscripciones"; chips React, Supabase, PayPal; salida fundida.
+- 16,50–21,50 Silueta Pro: tarjeta a la derecha; línea "Fondos eliminados en el servidor"; chips Astro, Node, Sharp, Redis; a 21,1 una inundación cian llena el cuadro.
+- 21,50–25,00 stack: la inundación cian se retira; claim "De la interfaz / al servidor" en dos líneas (140 px), "servidor" en cian; cuatro columnas FRONTEND/BACKEND/INFRA/INTEGRACIONES con 23 tecnologías reales del CV, stagger 0,05 s; salida a la izquierda.
+- 25,00–28,50 mosaico 3×3 a sangre con las 9 capturas; franja inferior con "7+ años de experiencia · 9 proyectos reales"; a 28,1 el papel inunda desde abajo.
+- 28,50–32,50 tarjeta final sobre papel: logo IAM, nombre, rol, barra cian, GitHub y LinkedIn, "Disponible para proyectos"; todo aterriza antes de 30,6 y sostiene hasta el final.
+
+BANNED: fondo-void con elementos pequeños flotando; glow/neón/partículas; degradados púrpura-azul; papel crema + serif itálica + etiquetas mono numeradas; todo centrado y fundido a la vez; tarjetas flotantes en 3D; tres tarjetas en fila; título sobre captura atenuada; logo en la esquina; UI inventada; fechas inventadas; cualquier texto que se mueva después de aterrizar.
+
+QA:
+- 0,0: AgendaYa a sangre con placa legible (thumbnail).
+- 1,5: Defensa con placa.
+- 3,1: rejilla del intro sin la captura anterior.
+- 5,0: nombre y rol legibles.
+- 7,2: AgendaYa, tarjeta nítida y texto sin desbordar.
+- 13,0: LingoCraft espejado.
+- 18,5: Silueta Pro.
+- 22,5: claim y stack completos.
+- 26,0: mosaico completo; 9 tiles sin huecos negros.
+- 29,5: tarjeta final con logo y enlaces legibles.
+- 32,0: último frame estable, sin cortes.

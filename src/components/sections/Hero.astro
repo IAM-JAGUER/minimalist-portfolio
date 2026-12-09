@@ -12,7 +12,7 @@ import Youtube from "@/icons/Youtube.astro";
 import TikTok from "@/icons/TikTok.astro";
 import Facebook from "@/icons/Facebook.astro";
 
-const { name, image, location, profiles, phone, email } = basics;
+const { name, location, profiles, phone, email } = basics;
 const { title, subtitle, description, tags } = hero;
 const { city, region, countryCode } = location;
 
@@ -28,25 +28,30 @@ const SOCIAL_ICONS: Record<string, any> = {
 ---
 <Section id="section1">
   <div id="hero-content" class="flex flex-col items-center pb-12 opacity-0 translate-y-8 transition-all duration-1000 ease-out print:opacity-100 print:transform-none print:justify-center print:min-h-screen" style="will-change:transform,opacity">
-    <div class="relative group print:hidden">
-     
-      
-      <!-- Circuit pattern background sutil -->
-      <div class="absolute inset-0 bg-[url('/circuit.svg')] opacity-10 group-hover:opacity-20 transition-opacity no-print" aria-hidden="true"></div>
-
-      <figure class="relative">
-        <img 
-          id="hero-mascot"
-          src={image} 
-          alt={name} 
-          width="256"
-          height="256"
-          fetchpriority="high"
-          decoding="async"
-          class="w-48 h-48 sm:w-64 sm:h-64 object-contain drop-shadow-[0_0_30px_rgba(6,182,212,0.3)]  transition-all duration-700 cursor-pointer" 
-        />
-      </figure>
-    </div>
+    <figure class="relative w-full max-w-xl sm:max-w-2xl mb-4 print:hidden">
+      <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+        <video
+          id="hero-video"
+          class="block w-full aspect-video object-cover"
+          src="/videos/sobre-mi.mp4"
+          poster="/videos/sobre-mi-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          data-src-es="/videos/sobre-mi.mp4"
+          data-src-en="/videos/sobre-mi-en.mp4"
+          data-poster-es="/videos/sobre-mi-poster.jpg"
+          data-poster-en="/videos/sobre-mi-poster-en.jpg"
+          data-i18n-aria-label="hero.video.aria"
+          aria-label="Presentación en video de Ioan Andrés Muñoz"
+        >
+          Tu navegador no soporta video HTML5.
+        </video>
+      </div>
+    </figure>
     
     <div class="flex flex-col items-center gap-y-6 text-center mt-2">
       <div class="space-y-2">
@@ -183,3 +188,48 @@ const SOCIAL_ICONS: Record<string, any> = {
     height: 52px;
   }
 </style>
+
+<script is:inline>
+  (function () {
+    const video = document.getElementById("hero-video");
+    if (!video) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+
+    const initialLang = () => {
+      try {
+        if (localStorage.getItem("portfolio-lang") === "en") return "en";
+      } catch (e) {}
+      return document.documentElement.lang === "en" ? "en" : "es";
+    };
+
+    const apply = (lang) => {
+      const src = lang === "en" ? video.dataset.srcEn : video.dataset.srcEs;
+      const poster = lang === "en" ? video.dataset.posterEn : video.dataset.posterEs;
+      if (poster) video.setAttribute("poster", poster);
+      if (!src || video.getAttribute("src") === src) return;
+      video.setAttribute("src", src);
+      video.load();
+      if (reduceMotion) return;
+      video.play().catch(() => {});
+      const resume = () => {
+        video.play().catch(() => {});
+        video.removeEventListener("canplay", resume);
+      };
+      video.addEventListener("canplay", resume);
+    };
+
+    apply(initialLang());
+    if (!reduceMotion) {
+      video.addEventListener("canplay", () => video.play().catch(() => {}), { once: true });
+    }
+
+    window.addEventListener("langchange", (event) => {
+      apply(event?.detail?.lang === "en" ? "en" : "es");
+    });
+  })();
+</script>

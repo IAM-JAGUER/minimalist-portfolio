@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020617;
+      font-family: "Inter", sans-serif;
+    }
+    .mo-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3px;
+      background: #020617;
+    }
+    .mo-cell {
+      position: relative;
+      overflow: hidden;
+      background: #0b1220;
+    }
+    .mo-cell img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .mo-cell.contain img {
+      object-fit: contain;
+      object-position: center;
+    }
+    .mo-band {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 72px;
+      background: #020617;
+      border-top: 1px solid rgba(6, 182, 212, 0.65);
+      z-index: 20;
+    }
+    .mo-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+    }
+    .mo-num {
+      font-size: 68px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #22d3ee;
+    }
+    .mo-cap {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+    .mo-rule {
+      width: 1px;
+      height: 64px;
+      background: rgba(6, 182, 212, 0.45);
+    }
+    .mo-paper {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: #f8fafc;
+    }
+  </style>
+  <div id="root" data-composition-id="mosaic" data-width="1920" data-height="1080">
+    <div class="mo-grid" id="mo-grid">
+      <div class="mo-cell"><img src="assets/images/agendaya.webp" alt="AgendaYa" /></div>
+      <div class="mo-cell"><img src="assets/images/lingocraft.webp" alt="LingoCraft" /></div>
+      <div class="mo-cell"><img src="assets/images/siluetapro.webp" alt="Silueta Pro" /></div>
+      <div class="mo-cell"><img src="assets/images/defensa-ciudadela.webp" alt="Defensa de la Ciudadela" /></div>
+      <div class="mo-cell"><img src="assets/images/ruleta-fortuna.webp" alt="Ruleta de la Fortuna" /></div>
+      <div class="mo-cell"><img src="assets/images/colmillo-acero.webp" alt="Comunidad Colmillo de Acero" /></div>
+      <div class="mo-cell"><img src="assets/images/rdtCommunity.avif" alt="Comunidad Raid Dominion" /></div>
+      <div class="mo-cell contain"><img src="assets/images/rdtAddon.png" alt="Addon Raid Dominion" /></div>
+      <div class="mo-cell"><img src="assets/images/studentMng.png" alt="Gestor de Estudiantes" /></div>
+    </div>
+    <div class="mo-band" id="mo-band">
+      <div class="mo-stat"><span class="mo-num">7+</span><span class="mo-cap">years of experience</span></div>
+      <div class="mo-rule"></div>
+      <div class="mo-stat"><span class="mo-num">9</span><span class="mo-cap">real projects</span></div>
+    </div>
+    <div class="mo-paper" id="mo-paper"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        "#mo-grid .mo-cell",
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.04 },
+        0,
+      );
+      tl.fromTo("#mo-band", { yPercent: 100 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, 0.75);
+      tl.fromTo("#mo-paper", { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power3.inOut" }, 2.95);
+
+      window.__timelines["mosaic"] = tl;
+    })();
+  </script>
+</template>

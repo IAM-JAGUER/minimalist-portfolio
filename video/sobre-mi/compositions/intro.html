@@ -1,0 +1,155 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020617;
+      font-family: "Inter", sans-serif;
+    }
+    .i-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+      background-size: 120px 120px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 85%);
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 85%);
+    }
+    .i-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.28) 100%);
+    }
+    .i-wrap {
+      position: absolute;
+      left: 96px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1500px;
+    }
+    .i-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #22d3ee;
+    }
+    .i-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #06b6d4;
+    }
+    .i-name {
+      font-size: 120px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .i-name .w {
+      display: inline-block;
+    }
+    .i-role {
+      margin-top: 22px;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #22d3ee;
+    }
+    .i-bar {
+      width: 220px;
+      height: 6px;
+      margin-top: 34px;
+      border-radius: 999px;
+      background: #06b6d4;
+      transform-origin: left center;
+    }
+    .i-meta {
+      margin-top: 30px;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #cbd5e1;
+    }
+    .i-meta .sep {
+      color: #f59e0b;
+      font-weight: 900;
+      padding: 0 6px;
+    }
+    .i-curtain {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: #06b6d4;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div class="i-grid"></div>
+    <div class="i-vignette"></div>
+    <div class="i-wrap">
+      <div class="i-eyebrow" id="i-eyebrow"><span class="i-dot"></span>Acerca de mí</div>
+      <div class="i-name" id="i-name">Ioan Andrés Muñoz</div>
+      <div class="i-role" id="i-role">Desarrollador Fullstack</div>
+      <div class="i-bar" id="i-bar"></div>
+      <div class="i-meta" id="i-meta">
+        SaaS<span class="sep">·</span>multiusuario<span class="sep">·</span>despliegues
+      </div>
+    </div>
+    <div class="i-curtain" id="i-curtain"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const name = document.getElementById("i-name");
+      const words = name.textContent.trim().split(/\s+/);
+      name.textContent = "";
+      words.forEach(function (word, index) {
+        const span = document.createElement("span");
+        span.className = "w";
+        span.textContent = index < words.length - 1 ? word + "\u00A0" : word;
+        name.appendChild(span);
+      });
+
+      tl.fromTo("#i-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.02);
+      tl.fromTo(
+        "#i-name .w",
+        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out", stagger: 0.07 },
+        0.06,
+      );
+      tl.fromTo(
+        "#i-role",
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.out" },
+        0.55,
+      );
+      tl.fromTo("#i-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 0.72);
+      tl.fromTo(
+        "#i-meta",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+        0.92,
+      );
+      tl.fromTo(
+        "#i-curtain",
+        { yPercent: 100 },
+        { yPercent: 0, duration: 0.5, ease: "power3.in" },
+        3,
+      );
+
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>
