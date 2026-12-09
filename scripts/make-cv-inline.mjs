@@ -20,7 +20,7 @@ const cvPath = join(root, 'src', 'cv-en.json');
 const page = readFileSync(pagePath, 'utf8');
 const cv = JSON.parse(readFileSync(cvPath, 'utf8'));
 
-const line = '  const CV_EN = ' + JSON.stringify({ projects: cv.projects }) + ';\n';
+const line = '  const CV_EN = ' + JSON.stringify({ projects: cv.projects, work: cv.work }) + ';\n';
 const pattern = /^  const CV_EN = .*;\r?\n/m;
 
 if (!pattern.test(page)) {

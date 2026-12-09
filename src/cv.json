@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Ioan Andrés Muñoz",
-    "label": "Desarrollador Fullstack con amplia experiencia en ofrecer soluciones tecnológicas personalizadas y efectivas",
+    "label": "Fullstack Developer",
     "image": "logo.png",
     "email": "jaguerx88@gmail.com",
     "phone": "(+57) 317-868-4451",
@@ -24,52 +24,52 @@
       }
     ]
   },
+  "hero": {
+    "title": "Fullstack Developer",
+    "subtitle": "React · TypeScript · Node.js",
+    "description": "Desarrollo aplicaciones web modernas, desde interfaces frontend hasta APIs e integración de bases de datos. Tengo experiencia construyendo productos SaaS, sistemas multiusuario y plataformas web con autenticación, gestión de roles e integraciones externas.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Supabase"
+    ]
+  },
   "work": [
     {
-      "name": "Independiente / Freelance",
-      "position": "Desarrollador Fullstack & Arquitecto de Software",
-      "startDate": "2023-02-01",
+      "name": "Desarrollador Fullstack Independiente",
+      "position": "Fullstack Developer",
+      "startDate": "2019-07-01",
       "endDate": null,
       "highlights": [
-        "Diseñé y desarrollé aplicaciones web full-stack con React, TypeScript, Astro y Next.js, usando Supabase para autenticación, base de datos y almacenamiento.",
-        "Integré pasarelas de pago (Stripe, PayPal) con webhooks para actualización de suscripciones y planes en tiempo real.",
-        "Creé APIs serverless con Astro + Edge Functions para procesamiento de imágenes (Sharp) y generación de contenido automatizado (Groq).",
-        "Gestioné despliegues continuos en Netlify con SSR, variables de entorno y redirecciones SPA.",
-        "Implementé sistemas de autenticación con roles y permisos por usuario usando Supabase Auth y Row Level Security.",
-        "Construí interfaces de usuario modernas con Tailwind CSS, Framer Motion y componentes reutilizables."
+        "Diseño y desarrollo de aplicaciones web utilizando React, TypeScript, Astro y Node.js, desde la definición de funcionalidades hasta su implementación y despliegue.",
+        "Construcción de plataformas SaaS con autenticación, gestión de usuarios, roles y permisos mediante Supabase Auth y Row Level Security.",
+        "Desarrollo e integración de APIs REST y servicios externos para conectar interfaces con funcionalidades backend.",
+        "Implementación de funcionalidades de suscripción y procesamiento de pagos mediante integraciones con PayPal y Stripe.",
+        "Diseño de interfaces responsivas y componentes reutilizables utilizando React y Tailwind CSS.",
+        "Desarrollo de funcionalidades server-side para procesamiento de imágenes, automatización e integración de servicios de inteligencia artificial.",
+        "Gestión de repositorios, configuración de entornos y despliegues de aplicaciones web mediante GitHub y Netlify."
       ]
     },
     {
       "name": "CLAROS SOLUCIONES",
-      "position": "Desarrollador Frontend Senior",
+      "position": "Frontend Developer",
       "startDate": "2019-10-14",
       "endDate": "2023-01-31",
       "highlights": [
-        "Lideré el desarrollo de plataformas web con enfoque en experiencia de usuario (UX), logrando mejoras en tiempos de carga y usabilidad.",
-        "Colaboré con equipos multidisciplinarios (diseño UX, backend QA) para implementar interfaces intuitivas y eficientes usando React y Vue.",
-        "Implementé arquitecturas de componentes reutilizables que redujeron el tiempo de desarrollo de nuevas funcionalidades.",
-        "Optimicé aplicaciones web mediante lazy loading, code splitting y renderizado optimizado, mejorando métricas Core Web Vitals.",
-        "Establecí estándares de calidad con TypeScript, ESLint, pruebas unitarias y revisiones de código entre pares.",
-        "Migré aplicaciones legacy a frameworks modernos (React), mejorando mantenibilidad y rendimiento."
-      ]
-    },
-    {
-      "name": "Proyectos Personales",
-      "position": "Fundador & Desarrollador Principal",
-      "startDate": "2019-07-01",
-      "endDate": "2023-01-31",
-      "highlights": [
-        "Desarrollé aplicaciones full-stack con React, Node.js y MongoDB para gestión de turnos contables y administración de tiendas.",
-        "Construí portales comunitarios para comunidades de gaming con integración de Discord, Twitch y YouTube.",
-        "Implementé addons en LUA para World of Warcraft con sincronización de datos vía API web.",
-        "Publiqué y mantuve proyectos open-source en GitHub con documentación y guías de despliegue."
+        "Desarrollé interfaces web utilizando React y tecnologías frontend, implementando componentes reutilizables y funcionalidades orientadas a las necesidades de los usuarios.",
+        "Colaboré en la implementación y evolución de aplicaciones web, integrando interfaces con servicios y funcionalidades del backend.",
+        "Participé en la mejora de la estructura de componentes y la mantenibilidad del código.",
+        "Implementé funcionalidades interactivas y soluciones de interfaz adaptadas a diferentes dispositivos y tamaños de pantalla.",
+        "Trabajé en la resolución de incidencias y ajustes funcionales durante el desarrollo y mantenimiento de aplicaciones."
       ]
     }
   ],
   "projects": [
     {
       "name": "AgendaYa",
-      "image": "",
+      "image": "agendaya.webp",
       "url": "https://agendaya.netlify.app/",
       "description": "Plataforma SaaS de agenda de citas multi-rol con registro de negocios, servicios, horarios, reservas, reseñas, y chat en tiempo real. Panel para business_owner con gestión completa de disponibilidad y notificaciones.",
       "highlights": [
@@ -106,6 +106,7 @@
     },
     {
       "name": "LingoCraft",
+      "image": "lingocraft.webp",
       "url": "https://lingoracft.netlify.app/",
       "description": "Plataforma multi-tenant de aprendizaje de idiomas con gamificación (XP, rachas, logros), suscripciones PayPal, roles (student/moderator/admin), tutorías con Cal.com, y contenido estructurado en cursos/lecciones.",
       "highlights": [
@@ -120,7 +121,7 @@
     },
     {
       "name": "Silueta Pro",
-      "image": "",
+      "image": "siluetapro.webp",
       "url": "https://siluetapro.netlify.app/",
       "description": "SaaS de eliminación de fondos con procesamiento de imágenes en servidor (Sharp), suscripciones vía PayPal, autenticación Supabase, y planes Free/Premium con límites por resolución y herramientas.",
       "highlights": [
@@ -138,6 +139,7 @@
     },
     {
       "name": "Defensa de la Ciudadela",
+      "image": "defensa-ciudadela.webp",
       "url": "https://colmillo.netlify.app/juegos/defensa",
       "description": "Juego tower defense 2D en HTML5 Canvas con motor propio de renderizado por sprites, oleadas de enemigos con habilidades especiales, torres mejorables con sistema de veterancia, economía con inflación dinámica, dificultad adaptativa por tensión, niebla de guerra y atajos de teclado reasignables. Participación con partidas diarias persistidas por IP en Supabase.",
       "highlights": [
@@ -151,6 +153,7 @@
     },
     {
       "name": "Ruleta de la Fortuna",
+      "image": "ruleta-fortuna.webp",
       "url": "https://colmillo.netlify.app/ruleta",
       "description": "Juego de tragamonedas con símbolos ponderados y pozo acumulado, giros diarios con reinicio en zona horaria Europe/Madrid, persistencia por IP en Supabase, canje de códigos, compra de tiradas con PayPal y tickets de premio generados en canvas con notificación por webhooks de Discord y WhatsApp.",
       "highlights": [
@@ -165,7 +168,7 @@
     },
     {
       "name": "Comunidad Colmillo de Acero",
-      "image": "",
+      "image": "colmillo-acero.webp",
       "url": "https://colmillo.netlify.app/",
       "description": "Portal comunitario para guild de WoW con sistema de reclutamiento, gestor de raids, encuestas, blog automatizado (Groq AI), calendario de eventos, y panel admin con JWT propio.",
       "highlights": [
@@ -177,35 +180,6 @@
         "Discord",
         "Twitch",
         "YouTube"
-      ]
-    },
-    {
-      "name": "Agenda Contable",
-      "image": "agenda.png",
-      "url": "https://github.com/IAM-jaguer/agendareact",
-      "description": "Aplicación full-stack con React + Express + MongoDB para gestión de turnos y libro mayor contable, desplegada en Google Cloud con API RESTful y autenticación.",
-      "highlights": [
-        "React",
-        "Node",
-        "Express",
-        "MongoDB",
-        "Axios",
-        "G Cloud",
-        "CRUD"
-      ]
-    },
-    {
-      "name": "Administrador de Tienda",
-      "image": "webShopAdmin.png",
-      "url": "https://github.com/IAM-jaguer/AdminTiendaWeb",
-      "description": "Sistema web full-stack (PHP + MySQL) para control de inventarios, facturación, registro contable y gestión de usuarios, con sesiones persistentes y panel administrativo.",
-      "highlights": [
-        "PHP",
-        "MySQL",
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "CRUD"
       ]
     },
     {

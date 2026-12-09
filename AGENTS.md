@@ -40,7 +40,7 @@ public/
 
 1. **Paridad ES/EN:** Todo contenido nuevo (proyectos, experiencia, skills) debe agregarse en `src/cv.json` y su traducción en `src/cv-en.json`. Nunca editar solo un idioma.
 
-2. **`CV_EN` inline en `src/pages/index.astro`:** El objeto `const CV_EN = {...}` es una copia embebida de `src/cv-en.json` y alimenta el toggle de inglés del lado cliente. **Cuando cambie `src/cv-en.json`, hay que regenerar esa línea** con `JSON.stringify({ projects: <proyectos de cv-en.json> })` (script de referencia: `scripts/make-cv-inline.mjs`). Si no se regenera, el modo inglés mostrará datos desactualizados.
+2. **`CV_EN` inline en `src/pages/index.astro`:** El objeto `const CV_EN = {...}` es una copia embebida de `src/cv-en.json` y alimenta el toggle de inglés del lado cliente. **Cuando cambie `src/cv-en.json`, hay que regenerar esa línea** con `JSON.stringify({ projects: <proyectos de cv-en.json>, work: <experiencia de cv-en.json> })` (script de referencia: `scripts/make-cv-inline.mjs`). Si no se regenera, el modo inglés mostrará datos desactualizados.
 
 3. **`window.__LH` en `Layout.astro`:** Duplica los helpers de `src/lib/shared.js` (`getRole`, `roleClass`, `techColor`, `formatDuration`). Al editar `shared.js`, sincronizar también la copia inline de `Layout.astro`.
 

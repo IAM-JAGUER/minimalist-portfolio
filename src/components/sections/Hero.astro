@@ -1,6 +1,7 @@
 ---
-import { basics } from "@cv";
+import { basics, hero } from "@cv";
 import Section from "@/components/Section.astro";
+import { techColor } from "@/lib/shared.js";
 import Mail from "@/icons/Mail.astro";
 import Phone from "@/icons/Phone.astro";
 import GitHub from "@/icons/GitHub.astro";
@@ -11,7 +12,8 @@ import Youtube from "@/icons/Youtube.astro";
 import TikTok from "@/icons/TikTok.astro";
 import Facebook from "@/icons/Facebook.astro";
 
-const { name, label, image, location, profiles, phone, email } = basics;
+const { name, image, location, profiles, phone, email } = basics;
+const { title, subtitle, description, tags } = hero;
 const { city, region, countryCode } = location;
 
 const SOCIAL_ICONS: Record<string, any> = {
@@ -44,13 +46,23 @@ const SOCIAL_ICONS: Record<string, any> = {
     
     <div class="flex flex-col items-center gap-y-6 text-center mt-2">
       <div class="space-y-2">
-        <h1 class="text-[1.8rem] sm:text-[2rem] font-black tracking-tighter text-white bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500 print:text-black print:bg-none print:text-4xl" data-i18n="hero.label">
-          {label}
+        <h1 class="text-[1.8rem] sm:text-[2rem] font-black tracking-tighter text-white bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500 print:text-black print:bg-none print:text-4xl" data-i18n="hero.title">
+          {title}
         </h1>
-        <p class="text-cyan-400 font-black text-[.5rem] sm:text-[.85rem] uppercase tracking-[0.4em] drop-shadow-[0_0_10px_rgba(6,182,212,0.5)] print:text-gray-700 print:drop-shadow-none">
-          {name}
+        <p class="text-cyan-400 font-black text-[.65rem] sm:text-sm tracking-[0.25em] drop-shadow-[0_0_10px_rgba(6,182,212,0.5)] print:text-gray-700 print:drop-shadow-none" data-i18n="hero.subtitle">
+          {subtitle}
         </p>
       </div>
+
+      <p class="max-w-2xl text-sm sm:text-base text-gray-400 leading-relaxed font-medium print:text-gray-700" data-i18n="hero.description">
+        {description}
+      </p>
+
+      <ul class="flex flex-wrap justify-center gap-2.5">
+        {tags.map((tag) => (
+          <li class={`text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border ${techColor(tag)}`}>{tag}</li>
+        ))}
+      </ul>
 
       <div class="flex items-center gap-3 text-[10px] sm:text-xs font-black text-gray-400 uppercase tracking-[0.3em] bg-white/5 py-2 px-6 rounded-2xl border border-white/10 backdrop-blur-md print:bg-none print:border-none print:text-gray-600">
         <span class="no-print"><WorldMap /></span>

@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Ioan Andrés Muñoz",
-    "label": "Fullstack Developer with extensive experience delivering customized and effective technology solutions",
+    "label": "Fullstack Developer",
     "image": "logo.png",
     "email": "jaguerx88@gmail.com",
     "phone": "(+57) 317-868-4451",
@@ -24,52 +24,52 @@
       }
     ]
   },
+  "hero": {
+    "title": "Fullstack Developer",
+    "subtitle": "React · TypeScript · Node.js",
+    "description": "I build modern web applications, from frontend interfaces to APIs and database integration. I have experience building SaaS products, multi-user systems, and web platforms with authentication, role management, and external integrations.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Supabase"
+    ]
+  },
   "work": [
     {
-      "name": "Freelance / Self-Employed",
-      "position": "Fullstack Developer & Software Architect",
-      "startDate": "2023-02-01",
+      "name": "Independent Fullstack Developer",
+      "position": "Fullstack Developer",
+      "startDate": "2019-07-01",
       "endDate": null,
       "highlights": [
-        "Built full-stack web applications with React, TypeScript, Astro and Next.js, using Supabase for auth, database, and storage.",
-        "Integrated payment gateways (Stripe, PayPal) with webhooks for real-time subscription and plan updates.",
-        "Created serverless APIs with Astro + Edge Functions for image processing (Sharp) and automated content generation (Groq).",
-        "Managed continuous deployments on Netlify with SSR, environment variables, and SPA redirects.",
-        "Implemented role-based authentication systems with Supabase Auth and Row Level Security.",
-        "Built modern UIs with Tailwind CSS, Framer Motion, and reusable component libraries."
+        "Design and develop web applications with React, TypeScript, Astro, and Node.js, from feature definition to implementation and deployment.",
+        "Build SaaS platforms with authentication, user management, roles, and permissions using Supabase Auth and Row Level Security.",
+        "Develop and integrate REST APIs and external services to connect interfaces with backend functionality.",
+        "Implement subscription features and payment processing through PayPal and Stripe integrations.",
+        "Design responsive interfaces and reusable components with React and Tailwind CSS.",
+        "Develop server-side features for image processing, automation, and AI service integration.",
+        "Manage repositories, environment configuration, and web application deployments with GitHub and Netlify."
       ]
     },
     {
       "name": "CLAROS SOLUCIONES",
-      "position": "Senior Frontend Developer",
+      "position": "Frontend Developer",
       "startDate": "2019-10-14",
       "endDate": "2023-01-31",
       "highlights": [
-        "Led web platform development with UX focus, achieving improvements in load times and usability.",
-        "Collaborated with cross-functional teams (UX design, backend, QA) to implement intuitive interfaces using React and Vue.",
-        "Implemented reusable component architectures that reduced development time for new features.",
-        "Optimized web apps through lazy loading, code splitting, and optimized rendering, improving Core Web Vitals scores.",
-        "Established quality standards with TypeScript, ESLint, unit testing, and peer code reviews.",
-        "Migrated legacy applications to modern frameworks (React), improving maintainability and performance."
-      ]
-    },
-    {
-      "name": "Personal Projects",
-      "position": "Founder & Lead Developer",
-      "startDate": "2019-07-01",
-      "endDate": "2023-01-31",
-      "highlights": [
-        "Developed full-stack applications with React, Node.js and MongoDB for appointment scheduling and store management.",
-        "Built gaming community portals with Discord, Twitch and YouTube integration.",
-        "Implemented LUA addons for World of Warcraft with data sync via web API.",
-        "Published and maintained open-source projects on GitHub with documentation and deployment guides."
+        "Built web interfaces with React and frontend technologies, implementing reusable components and user-focused functionality.",
+        "Collaborated on the implementation and evolution of web applications, integrating interfaces with backend services and functionality.",
+        "Contributed to improving component structure and code maintainability.",
+        "Implemented interactive features and interface solutions adapted to different devices and screen sizes.",
+        "Handled bug fixes and functional adjustments during application development and maintenance."
       ]
     }
   ],
   "projects": [
     {
       "name": "AgendaYa",
-      "image": "",
+      "image": "agendaya.webp",
       "url": "https://agendaya.netlify.app/",
       "description": "Multi-role appointment scheduling SaaS with business registration, services, hours, bookings, reviews, and real-time chat. Business owner dashboard with availability management and notifications.",
       "highlights": [
@@ -106,6 +106,7 @@
     },
     {
       "name": "LingoCraft",
+      "image": "lingocraft.webp",
       "url": "https://lingoracft.netlify.app/",
       "description": "Multi-tenant language learning platform with gamification (XP, streaks, achievements), PayPal subscriptions, role-based access (student/moderator/admin), tutoring via Cal.com, and structured course/lesson content.",
       "highlights": [
@@ -120,7 +121,7 @@
     },
     {
       "name": "Silueta Pro",
-      "image": "",
+      "image": "siluetapro.webp",
       "url": "https://siluetapro.netlify.app/",
       "description": "Server-side image processing SaaS for background removal and edge polishing. Features PayPal subscriptions, Free/Premium plans with resolution limits, and Sharp-based processing pipeline.",
       "highlights": [
@@ -138,6 +139,7 @@
     },
     {
       "name": "Defensa de la Ciudadela",
+      "image": "defensa-ciudadela.webp",
       "url": "https://colmillo.netlify.app/juegos/defensa",
       "description": "2D tower defense game on HTML5 Canvas with a custom sprite-based rendering engine, enemy waves with special abilities, upgradable towers with a veterancy system, dynamic inflation economy, tension-based adaptive difficulty, fog of war, and rebindable keyboard shortcuts. Participation uses daily turns persisted by IP in Supabase.",
       "highlights": [
@@ -151,6 +153,7 @@
     },
     {
       "name": "Ruleta de la Fortuna",
+      "image": "ruleta-fortuna.webp",
       "url": "https://colmillo.netlify.app/ruleta",
       "description": "Weighted-symbol slot machine game with an accumulating jackpot, daily spins resetting at the Europe/Madrid timezone, IP-based persistence in Supabase, code redemption, PayPal turn purchases, and prize tickets rendered on canvas with Discord and WhatsApp webhook notifications.",
       "highlights": [
@@ -165,7 +168,7 @@
     },
     {
       "name": "Comunidad Colmillo de Acero",
-      "image": "",
+      "image": "colmillo-acero.webp",
       "url": "https://colmillo.netlify.app/",
       "description": "Guild community portal with recruitment system, raid scheduler, polls, AI-powered blog (Groq), event calendar, and custom JWT admin panel.",
       "highlights": [
@@ -177,35 +180,6 @@
         "Discord",
         "Twitch",
         "YouTube"
-      ]
-    },
-    {
-      "name": "Agenda Contable",
-      "image": "agenda.png",
-      "url": "https://github.com/IAM-jaguer/agendareact",
-      "description": "Full-stack React + Express + MongoDB application for appointment management and accounting ledger, deployed on Google Cloud with RESTful API.",
-      "highlights": [
-        "React",
-        "Node",
-        "Express",
-        "MongoDB",
-        "Axios",
-        "G Cloud",
-        "CRUD"
-      ]
-    },
-    {
-      "name": "Administrador de Tienda",
-      "image": "webShopAdmin.png",
-      "url": "https://github.com/IAM-jaguer/AdminTiendaWeb",
-      "description": "Full-stack web system (PHP + MySQL) for inventory control, invoicing, accounting records and user management with persistent sessions and admin panel.",
-      "highlights": [
-        "PHP",
-        "MySQL",
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "CRUD"
       ]
     },
     {

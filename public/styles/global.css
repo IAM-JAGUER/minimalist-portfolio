@@ -273,6 +273,8 @@ html {
 
 [data-theme="light"] #project-modal { background: rgba(248, 250, 252, 0.98) !important; }
 [data-theme="light"] .modal-content { background: var(--bg-modal) !important; border-color: var(--border-color) !important; }
+[data-theme="light"] #modal-project-img { background: var(--bg-surface) !important; border-color: var(--border-color) !important; }
+[data-theme="light"] .project-thumb { background: var(--bg-surface) !important; border-color: var(--border-color) !important; }
 [data-theme="light"] .close-modal { background: var(--bg-surface) !important; border-color: var(--border-color) !important; color: var(--text-tertiary) !important; }
 [data-theme="light"] .close-modal:hover { color: var(--text-primary) !important; }
 
@@ -326,6 +328,7 @@ html {
   body {
     background: white !important;
     color: black !important;
+    overflow: visible !important;
   }
 
   .no-print, 
