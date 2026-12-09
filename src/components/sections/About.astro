@@ -29,19 +29,20 @@ const tags = Array.from(new Set(projects.flatMap((p) => p.highlights)));
 
     <div class="space-y-6">
       <h3 class="text-xs font-black uppercase tracking-[0.3em] text-cyan-400 text-center" data-i18n="about.ai.title">
-        Flujo de trabajo con IA
+        Ingeniería asistida por IA
       </h3>
 
       <p class="text-base text-gray-400 leading-relaxed font-medium text-center max-w-2xl mx-auto" data-i18n="about.ai.summary">
-        Integro IA en mi flujo diario como tecnología de trabajo: opencode como CLI agéntico dentro de mi IDE, con subagentes especializados en arquitectura, calidad, rendimiento, UX y producto, loops con criterios de salida y un harness de automejora. Cada cambio pasa por revisión y verificación humana antes de integrarse.
+        Uso IA como parte de mi flujo de ingeniería, no como sustituto del criterio. Yo defino el alcance, las decisiones de arquitectura y los criterios de aceptación; la IA acelera la implementación y las tareas repetitivas. Cada cambio pasa por revisión humana, chequeo de tipos, build, pruebas y QA manual antes de publicarse. Trabajo con ramas aisladas, permisos acotados y límites de costo, y convierto los errores recurrentes en reglas y comprobaciones para que no vuelvan a ocurrir.
       </p>
 
       <ul class="flex flex-col gap-3 max-w-xl mx-auto">
         {[
-          ["about.ai.item1","opencode: CLI agéntico integrado en mi IDE"],
-          ["about.ai.item2","Subagentes especializados en arquitectura, calidad, rendimiento y UX"],
-          ["about.ai.item3","Loops con criterios de salida y control de costos"],
-          ["about.ai.item4","Harness de automejora con verificación humana"],
+          ["about.ai.item1","opencode como CLI agéntico en mi IDE, con alcance, permisos y límites definidos."],
+          ["about.ai.item2","Subagentes para arquitectura, calidad, rendimiento, UX y producto; las decisiones finales son mías."],
+          ["about.ai.item3","Loops con criterios de salida: plan, implementación, verificación y revisión del diff."],
+          ["about.ai.item4","Verificación en cada cambio: tipos, build, pruebas y QA manual antes de publicar."],
+          ["about.ai.item5","Errores recurrentes convertidos en reglas y checks; revisión humana y control de costos."],
         ].map(([key, label]) => (
           <li class="flex items-center gap-3 text-sm text-slate-300 leading-relaxed">
             <span class="text-cyan-500 shrink-0">
