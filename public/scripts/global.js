@@ -132,6 +132,14 @@ document.addEventListener("DOMContentLoaded", function () {
       if (label) menuToggle?.setAttribute("aria-label", label);
     }
 
+    function closeMenu() {
+      if (!menuMobile) return;
+      menuMobile.classList.remove("active");
+      menuToggle?.setAttribute("aria-expanded", "false");
+      menuMobile.setAttribute("aria-hidden", "true");
+      setMenuLabel(false);
+    }
+
     menuToggle?.addEventListener("click", function () {
       const open = menuMobile?.classList.toggle("active");
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -140,12 +148,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     mobileMenuItems.forEach((item) => {
-      item.addEventListener("click", function () {
-        menuMobile?.classList.remove("active");
-        menuToggle?.setAttribute("aria-expanded", "false");
-        menuMobile?.setAttribute("aria-hidden", "true");
-        setMenuLabel(false);
-      });
+      item.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!menuMobile?.classList.contains("active")) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (menuMobile.contains(target) || menuToggle?.contains(target)) return;
+      closeMenu();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !menuMobile?.classList.contains("active")) return;
+      closeMenu();
+      menuToggle?.focus();
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 768) closeMenu();
     });
 
     if ("IntersectionObserver" in window) {
