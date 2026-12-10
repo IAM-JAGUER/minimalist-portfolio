@@ -29,82 +29,79 @@ const years = [...byYear.keys()];
 const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}` : (years[0] ?? "");
 ---
 
-<Section title="Certificaciones" id="section4" i18n="section.certifications">
-  <div class="flex flex-col gap-6 w-full">
-    <div class="flex flex-wrap items-center justify-center gap-2">
-      <span class="cert-stat">
-        <strong class="text-cyan-300 font-black">{certificates.length}</strong>
-        <span data-i18n="certs.total">certificados</span>
-      </span>
-      <span class="cert-stat">Platzi</span>
-      {yearRange && <span class="cert-stat">{yearRange}</span>}
-    </div>
+<Section title="Certificaciones" id="section4" i18n="section.certifications" wide>
+  <div class="cert-section">
+    <p class="cert-summary">
+      <span><strong>{certificates.length}</strong> <span data-i18n="certs.total">certificados</span></span>
+      <span>Platzi</span>
+      {yearRange && <span>{yearRange}</span>}
+    </p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {featured.map((c) => (
+    <div class="cert-grid">
+      {featured.map((cert) => (
         <a
-          href={c.url}
+          href={cert.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="cert-card group relative bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 overflow-hidden hover:-translate-y-1 hover:border-cyan-500/70 focus-visible:border-cyan-400 transition-all duration-300 will-change-transform flex flex-col gap-3"
+          class="cert-card group"
         >
-          <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          <div class="absolute -top-16 -right-16 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-
-          <div class="relative flex items-center justify-between gap-2">
-            <div class="relative">
-              <div class="absolute -inset-1.5 bg-gradient-to-br from-cyan-600 to-blue-600 rounded-xl blur opacity-0 group-hover:opacity-60 transition-opacity duration-300"></div>
-              <img
-                src={c.badge}
-                alt={c.name}
-                loading="lazy"
-                decoding="async"
-                width="80"
-                height="80"
-                class="relative w-16 h-16 object-contain rounded-xl bg-white/5 border border-slate-700/60 p-1.5 group-hover:border-cyan-500/50 transition-colors duration-300"
-              />
-            </div>
-            <svg class="w-4 h-4 text-slate-500 group-hover:text-cyan-300 transition-colors duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </div>
-
-          <div class="relative flex flex-col gap-1.5 min-w-0">
-            <h3 class="text-sm font-bold text-white leading-snug group-hover:text-cyan-300 transition-colors duration-300 line-clamp-2">{c.name}</h3>
-            <p class="text-[11px] text-slate-400 font-medium flex items-center gap-1.5">
-              <span class="inline-flex items-center gap-1 text-cyan-400 font-semibold">
-                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                {c.issuer}
-              </span>
-              <span class="text-slate-600">·</span>
-              <time class="date-value tabular-nums" datetime={c.date}>{c.date}</time>
-            </p>
-          </div>
+          <span class="cert-card-head">
+            <img
+              src={cert.badge}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width="72"
+              height="72"
+              class="cert-badge"
+            />
+            <svg class="cert-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </span>
+          <span class="cert-card-name">{cert.name}</span>
+          <span class="cert-card-meta">
+            <span>{cert.issuer}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={cert.date}>{cert.date}</time>
+          </span>
         </a>
       ))}
     </div>
 
-    <div id="cert-more" class="overflow-hidden transition-[max-height,opacity] duration-500 ease-out" style="max-height:0;opacity:0" aria-hidden="true">
-      <div class="flex flex-col gap-7 pt-1">
+    <div id="cert-more" class="cert-more" style="max-height:0;opacity:0" aria-hidden="true">
+      <div class="cert-more-inner">
         {years.map((year) => (
-          <div>
-            <div class="flex items-center gap-3 mb-2.5 px-1">
-              <span class="text-[11px] font-black uppercase tracking-[0.3em] text-cyan-400">{year}</span>
-              <span class="h-px flex-1 bg-white/5"></span>
-              <span class="text-[10px] font-bold text-slate-500 tabular-nums">{byYear.get(year)!.length}</span>
+          <div class="cert-year">
+            <div class="cert-year-head">
+              <span class="cert-year-label">{year}</span>
+              <span class="cert-year-line" aria-hidden="true"></span>
+              <span class="cert-year-count">{byYear.get(year)!.length}</span>
             </div>
-            <ul class="flex flex-col">
-              {byYear.get(year)!.map((c) => (
+            <ul class="cert-list">
+              {byYear.get(year)!.map((cert) => (
                 <li>
                   <a
-                    href={c.url}
+                    href={cert.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="cert-row group flex items-center gap-3 px-2 py-2.5 rounded-xl hover:bg-white/5 focus-visible:bg-white/5 transition-colors duration-200"
+                    class="cert-row group"
                   >
-                    <img src={c.badge} alt="" loading="lazy" decoding="async" width="36" height="36" class="w-9 h-9 shrink-0 object-contain rounded-lg bg-white/5 border border-slate-700/60 p-1" />
-                    <span class="flex-1 min-w-0 text-[13px] font-semibold text-slate-300 group-hover:text-white transition-colors truncate">{c.name}</span>
-                    <span class="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-slate-500">{c.issuer}</span>
-                    <span class="text-[10px] font-bold text-slate-500 tabular-nums whitespace-nowrap">{c.date}</span>
-                    <svg class="w-3.5 h-3.5 text-slate-600 group-hover:text-cyan-300 transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    <img
+                      src={cert.badge}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width="32"
+                      height="32"
+                      class="cert-row-badge"
+                    />
+                    <span class="cert-row-name">{cert.name}</span>
+                    <span class="cert-row-issuer">{cert.issuer}</span>
+                    <span class="cert-row-date">{cert.date}</span>
+                    <svg class="cert-row-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
                   </a>
                 </li>
               ))}
@@ -114,16 +111,18 @@ const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}
       </div>
     </div>
 
-    <div class="flex justify-center no-print">
+    <div class="cert-actions no-print">
       <button
         id="cert-toggle"
         type="button"
         aria-expanded="false"
         aria-controls="cert-more"
-        class="group inline-flex items-center gap-2.5 px-6 py-3 text-[11px] font-black uppercase tracking-[0.25em] text-slate-300 bg-white/5 border border-white/10 rounded-2xl hover:text-white hover:border-cyan-500/50 hover:bg-white/10 transition-colors duration-300"
+        class="cert-toggle"
       >
         <span class="cert-toggle-label" data-i18n="certs.showAll">Ver todos los certificados</span>
-        <svg class="cert-toggle-icon w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        <svg class="cert-toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
       </button>
     </div>
   </div>
@@ -136,36 +135,335 @@ const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}
 </Section>
 
 <style>
-  .cert-stat {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.75rem;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 0.6rem;
+  .cert-section {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3rem);
   }
 
-  .cert-card { animation: cardIn 0.4s ease both; }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .cert-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
 
-  #cert-toggle[aria-expanded="true"] .cert-toggle-icon { transform: rotate(180deg); }
+  .cert-summary strong {
+    color: var(--text-primary);
+    font-weight: 650;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cert-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--bg-surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 180ms ease;
+  }
+
+  .cert-card:hover {
+    border-color: var(--text-tertiary);
+  }
+
+  .cert-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cert-badge {
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background: var(--bg-body);
+    object-fit: contain;
+  }
+
+  .cert-arrow {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    color: var(--text-muted);
+    transition: color 180ms ease;
+  }
+
+  .cert-card:hover .cert-arrow {
+    color: var(--accent-color);
+  }
+
+  .cert-card-name {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .cert-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .cert-card-meta span[aria-hidden="true"] {
+    color: var(--text-muted);
+  }
+
+  .cert-more {
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 500ms ease, opacity 400ms ease, visibility 500ms ease;
+  }
+
+  .cert-more[aria-hidden="false"] {
+    visibility: visible;
+  }
+
+  .cert-more-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .cert-year-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .cert-year-label {
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .cert-year-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border-color);
+  }
+
+  .cert-year-count {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cert-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cert-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  .cert-list li:last-child .cert-row {
+    border-bottom: 0;
+  }
+
+  .cert-row:hover {
+    background: var(--bg-surface);
+  }
+
+  .cert-row-badge {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.375rem;
+    object-fit: contain;
+  }
+
+  .cert-row-name {
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 160ms ease;
+  }
+
+  .cert-row:hover .cert-row-name {
+    color: var(--text-primary);
+  }
+
+  .cert-row-issuer,
+  .cert-row-date {
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .cert-row-date {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cert-row-arrow {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--text-muted);
+    transition: color 160ms ease;
+  }
+
+  .cert-row:hover .cert-row-arrow {
+    color: var(--accent-color);
+  }
+
+  .cert-actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  .cert-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .cert-toggle:hover {
+    border-color: var(--text-tertiary);
+    color: var(--text-primary);
+  }
+
+  .cert-toggle-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: transform 200ms ease;
+  }
+
+  #cert-toggle[aria-expanded="true"] .cert-toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  @media (min-width: 640px) {
+    .cert-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cert-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cert-row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .cert-row-issuer,
+    .cert-row-date {
+      display: none;
+    }
+  }
 
   @media print {
-    #cert-more { max-height: none !important; opacity: 1 !important; overflow: visible !important; }
-    #cert-toggle, .cert-stat { display: none !important; }
-    .cert-card { break-inside: avoid; page-break-inside: avoid; background: none !important; border: 1px solid #ddd !important; padding: 1rem !important; margin-bottom: 0.75rem !important; }
-    .cert-card h3 { color: #000 !important; }
-    .cert-card p { color: #333 !important; }
-    .cert-card svg { display: none !important; }
-    .cert-card img { width: 40px !important; height: 40px !important; }
-    .cert-row { border-color: #ddd !important; color: #333 !important; }
-    .cert-row img { width: 28px !important; height: 28px !important; }
+    .cert-summary {
+      color: #000 !important;
+    }
+
+    .cert-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      border-color: #ddd;
+      background: none;
+    }
+
+    .cert-card::after,
+    .cert-row::after {
+      content: "" !important;
+    }
+
+    .cert-card-name,
+    .cert-card-meta,
+    .cert-row-name,
+    .cert-row-issuer,
+    .cert-row-date,
+    .cert-year-label,
+    .cert-year-count {
+      color: #000 !important;
+    }
+
+    .cert-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-color: #ddd;
+      background: none;
+    }
+
+    .cert-more {
+      max-height: none !important;
+      opacity: 1 !important;
+      overflow: visible !important;
+      visibility: visible !important;
+    }
+
+    .cert-toggle {
+      display: none !important;
+    }
+
+    .cert-row {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      border-color: #ddd;
+    }
+
+    .cert-row-name {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: normal;
+    }
+
+    .cert-row-arrow {
+      display: none;
+    }
   }
 </style>
 

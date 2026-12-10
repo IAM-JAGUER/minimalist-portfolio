@@ -1,253 +1,264 @@
 ---
 import { projects } from "@cv";
 import Section from "../Section.astro";
-import { getRole, roleClass, roleLabel, techColor } from "@/lib/shared.js";
+import { getRole, roleLabel } from "@/lib/shared.js";
 ---
 
-<Section title="Proyectos" id="section2" i18n="section.projects">
-  <div class="flex flex-col w-full gap-4">
-  <div class="flex flex-col md:flex-row items-center gap-3 w-full no-print">
-    <span id="project-counter" class="shrink-0 text-[10px] font-bold text-slate-500 bg-slate-800/50 px-2.5 py-1.5 rounded-lg border border-slate-700 whitespace-nowrap" data-i18n="search.counter" data-total={projects.length}>{projects.length} proyectos</span>
-    <div class="relative flex-1">
-      <input id="search-input" list="projectNames" placeholder="Buscar proyecto..."
-        class="w-full bg-slate-800/80 border border-slate-700 text-white text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-cyan-500 placeholder:text-slate-500 font-medium"
-        data-i18n-placeholder="search.placeholder"
-      />
-      <svg class="absolute inset-y-0 right-3 my-auto w-4 h-4 text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-    </div>
-    <button id="clear-search" class="shrink-0 text-[10px] font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-500 hover:text-white hover:border-slate-500 bg-slate-800/50 hidden" data-i18n="search.clear">Limpiar</button>
-    <button id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-collapse"
-      class="flex items-center gap-2 text-[11px] font-semibold text-slate-400 hover:text-cyan-300 px-3 py-1.5 rounded-lg border border-slate-700 hover:border-cyan-500/50 bg-slate-800/50 transition-colors"
-      data-i18n="filters.toggle">
-      <svg id="filter-chevron" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      Filtros por tecnología
-    </button>
-  </div>
-  <div class="no-print">
-    <div id="filter-collapse" class="overflow-hidden transition-[max-height,opacity] duration-300 ease-out" style="max-height:0; opacity:0" aria-hidden="true">
-      <div class="flex flex-wrap gap-1.5 pt-2" id="quick-filters"></div>
-    </div>
-  </div>
-
-  <datalist id="projectNames">
-    {projects.map((p) => <option value={p.name} />)}
-  </datalist>
-
-  <div id="project-grid" class="flex flex-col gap-3 w-full">
-    {projects.map((p) => {
-      const role = getRole(p);
-      const label = roleLabel(role, 'es');
-      const url = (p.url || "").trim();
-      const deployed = url.includes(".netlify.app") || url.includes(".vercel.app") || url.includes(".github.io");
-      const gh = url.includes("github.com") ? url : "";
+<Section title="Proyectos" id="section2" i18n="section.projects" wide>
+  <div id="project-grid" class="project-grid">
+    {projects.map((project) => {
+      const role = getRole(project);
       return (
-        <div class="project-card group relative bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 hover:-translate-y-0.5 hover:border-cyan-500 transition-transform duration-300 will-change-transform flex flex-col gap-3 cursor-pointer"
-          data-project-name={p.name}
-          data-techs={p.highlights.join(",")}
-          tabindex="0"
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card group"
+          data-project-name={project.name}
           aria-haspopup="dialog"
+          aria-label={project.name}
         >
-          <div class="flex flex-col sm:flex-row gap-4">
-            {p.image && (
-              <figure class="project-thumb no-print w-full sm:w-40 shrink-0 sm:self-start aspect-[16/10] rounded-xl overflow-hidden border border-slate-700/70 bg-slate-900/60">
-                <img src={`/gallery/project/${p.image}`} alt={p.name} loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              </figure>
+          <span class="project-media">
+            {project.image && (
+              <img
+                src={`/gallery/project/${project.image}`}
+                alt=""
+                width="1280"
+                height="853"
+                loading="lazy"
+                decoding="async"
+              />
             )}
-            <div class="min-w-0 flex-1 flex flex-col gap-3">
-              <div class="relative flex items-start justify-between gap-3">
-                <div class="min-w-0 flex-1">
-                  <h3 class="text-base font-bold text-white group-hover:text-white transition-colors">{p.name}</h3>
-                  <span class={`inline-block mt-1.5 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${roleClass(role)}`}>{label}</span>
-                </div>
-                <div class="flex gap-1.5 shrink-0 mt-1">
-                  {deployed && <a href={url} target="_blank" class="project-link p-2 rounded-xl bg-slate-700/80 border border-slate-600 text-slate-400 hover:text-cyan-300 hover:bg-slate-600 hover:border-cyan-500" data-i18n-title="link.live" title="Sitio en vivo"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>}
-                  {gh && <a href={gh} target="_blank" class="project-link p-2 rounded-xl bg-slate-700/80 border border-slate-600 text-slate-400 hover:text-white hover:bg-slate-600" data-i18n-title="link.source" title="Código fuente"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>}
-                </div>
-              </div>
-              <p class="relative text-sm text-slate-300 leading-relaxed line-clamp-3">{p.description}</p>
-              <div class="relative flex flex-wrap gap-1.5 mt-auto pt-1">
-                {p.highlights.map(h => {
-                  const cls = techColor(h);
-                  return <span class={`text-[10px] font-semibold px-2 py-0.5 rounded-md border ${cls}`}>{h}</span>
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      )
+          </span>
+          <span class="project-body">
+            <span class="project-heading">
+              <span class="project-name">{project.name}</span>
+              <span class="project-role">{roleLabel(role, "es")}</span>
+            </span>
+            <span class="project-description">{project.description}</span>
+            <span class="project-tags">
+              {project.highlights.slice(0, 4).map((highlight) => (
+                <span class="project-tag">{highlight}</span>
+              ))}
+            </span>
+          </span>
+        </a>
+      );
     })}
   </div>
-
-  <div id="empty-state" class="hidden flex-col items-center justify-center py-20 text-center">
-    <svg class="w-14 h-14 text-slate-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-    <p class="text-base text-slate-500 font-medium" data-i18n="search.empty">No se encontraron proyectos</p>
-  </div>
-</div>
 </Section>
 
-<style>
-  .project-card { animation: cardIn 0.4s ease both; }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+<style is:global>
+  .project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--bg-surface);
+  }
+
+  .project-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    .project-card:hover .project-media img {
+      transform: scale(1.015);
+    }
+  }
+
+  .project-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .project-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .project-name {
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.3;
+    transition: color 180ms ease;
+  }
+
+  .project-card:hover .project-name {
+    color: var(--accent-color);
+  }
+
+  .project-role {
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .project-description {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.15rem;
+  }
+
+  .project-tag {
+    padding: 0.18rem 0.55rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-tertiary);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 768px) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 
   @media print {
-    #project-grid { display: block !important; }
-    #project-grid .project-thumb { display: none !important; }
-    #project-grid .project-card { break-inside: avoid; page-break-inside: avoid; background: none !important; border: 1px solid #ddd !important; padding: 1rem !important; margin-bottom: 1rem !important; }
-    #project-grid .project-card h3 { color: #000 !important; }
-    #project-grid .project-card p { color: #333 !important; }
-    #project-grid .project-link { display: none !important; }
-    #project-grid .relative.flex-wrap { display: flex !important; }
-    #project-grid .project-card span:not([class*="bg-white"]) { color: #555 !important; background: #f5f5f5 !important; border-color: #ddd !important; }
+    .project-grid {
+      display: block;
+    }
+
+    .project-card {
+      display: block;
+      margin-bottom: 1rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .project-media {
+      display: none;
+    }
+
+    .project-name,
+    .project-role,
+    .project-description,
+    .project-tag {
+      color: #000 !important;
+    }
+
+    .project-role {
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .project-description {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+    }
+
+    .project-tag {
+      border-color: #ddd !important;
+      background: none !important;
+    }
   }
 </style>
 
-<script define:vars={{ projects }} is:inline>
-(function() {
-var DATA = projects;
-try { if (localStorage.getItem('portfolio-lang') === 'en' && window.__CV_EN) DATA = window.__CV_EN.projects; } catch(e) {}
-var _renderTimer = null;
+<script is:inline>
+  (function () {
+    var grid = document.getElementById("project-grid");
+    if (!grid) return;
 
-var LH = window.__LH;
-var getRole = LH ? LH.getRole : function(){return"web"};
-var roleClass = LH ? LH.roleClass : function(){return""};
-var techColor = LH ? LH.techColor : function(){return""};
-var roleLabel = LH ? LH.roleLabel : function(r){return r};
-
-function init() {
-  var grid = document.getElementById("project-grid");
-  var inp = document.getElementById("search-input");
-  var empty = document.getElementById("empty-state");
-  var clear = document.getElementById("clear-search");
-  var flt = document.getElementById("quick-filters");
-  var fToggle = document.getElementById("filter-toggle");
-  var fCollapse = document.getElementById("filter-collapse");
-  var fChevron = document.getElementById("filter-chevron");
-  var cnt = document.getElementById("project-counter");
-  if (!grid || !inp) return;
-
-  function openProject(card) {
-    if (!card) return;
-    window.dispatchEvent(new CustomEvent('open-project-modal', {
-      detail: { projectName: card.dataset.projectName }
-    }));
-  }
-
-  grid.addEventListener("click", function(e) {
-    var target = e.target;
-    if (!(target instanceof Element)) return;
-    if (target.closest("a")) return;
-    var card = target.closest(".project-card");
-    if (card) openProject(card);
-  });
-
-  grid.addEventListener("keydown", function(e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    var card = e.target.closest(".project-card");
-    if (!card || e.target !== card) return;
-    e.preventDefault();
-    openProject(card);
-  });
-  var q = "", act = new Set();
-
-  if (fToggle && fCollapse) fToggle.addEventListener("click", function() {
-    var open = fCollapse.style.maxHeight && fCollapse.style.maxHeight !== "0px";
-    if (open) {
-      fCollapse.style.maxHeight = "0px";
-      fCollapse.style.opacity = "0";
-      fCollapse.setAttribute("aria-hidden", "true");
-      fToggle.setAttribute("aria-expanded", "false");
-      if (fChevron) fChevron.style.transform = "";
-    } else {
-      fCollapse.style.maxHeight = fCollapse.scrollHeight + "px";
-      fCollapse.style.opacity = "1";
-      fCollapse.setAttribute("aria-hidden", "false");
-      fToggle.setAttribute("aria-expanded", "true");
-      if (fChevron) fChevron.style.transform = "rotate(180deg)";
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (character) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[character];
+      });
     }
-  });
 
-  function techs() {
-    var s = new Set();
-    for (var i = 0; i < DATA.length; i++) for (var j = 0; j < DATA[i].highlights.length; j++) s.add(DATA[i].highlights[j]);
-    return [...s].sort();
-  }
-
-  function match(p) {
-    if (q) {
-      var lq = q.toLowerCase();
-      if (!p.name.toLowerCase().includes(lq) && !p.description.toLowerCase().includes(lq) && !p.highlights.some(function(h){return h.toLowerCase().includes(lq)})) return false;
+    function currentLang() {
+      return document.documentElement.lang === "en" ? "en" : "es";
     }
-    if (act.size > 0) for (var _t of act) if (!p.highlights.includes(_t)) return false;
-    return true;
-  }
 
-  function render() {
-    var filtered = DATA.filter(match);
-    if (empty) empty.classList.toggle("hidden", filtered.length > 0);
-    if (cnt) {
-      var lang = document.documentElement.lang;
-      var t = (window.__TR || {})[lang] || {};
-      cnt.textContent = filtered.length + " " + (t['search.of'] || 'de') + " " + DATA.length + " " + (t['search.projects'] || 'proyectos');
+    function render() {
+      var lang = currentLang();
+      var data = window._projects || [];
+      var LH = window.__LH;
+      var html = "";
+
+      for (var i = 0; i < data.length; i++) {
+        var project = data[i];
+        var role = LH ? LH.getRole(project) : "web";
+        var label = LH ? LH.roleLabel(role, lang) : role;
+        var tags = (project.highlights || [])
+          .slice(0, 4)
+          .map(function (highlight) {
+            return '<span class="project-tag">' + escapeHtml(highlight) + "</span>";
+          })
+          .join("");
+
+        html +=
+          '<a href="' + escapeHtml(project.url || "#") + '" target="_blank" rel="noopener noreferrer" class="project-card group" data-project-name="' + escapeHtml(project.name) + '" aria-haspopup="dialog" aria-label="' + escapeHtml(project.name) + '">' +
+            '<span class="project-media">' +
+              (project.image ? '<img src="/gallery/project/' + escapeHtml(project.image) + '" alt="" width="1280" height="853" loading="lazy" decoding="async">' : "") +
+            "</span>" +
+            '<span class="project-body">' +
+              '<span class="project-heading"><span class="project-name">' + escapeHtml(project.name) + '</span><span class="project-role">' + escapeHtml(label) + "</span></span>" +
+              '<span class="project-description">' + escapeHtml(project.description) + "</span>" +
+              '<span class="project-tags">' + tags + "</span>" +
+            "</span>" +
+          "</a>";
+      }
+
+      grid.innerHTML = html;
     }
-    if (clear) clear.classList.toggle("hidden", !q && act.size === 0);
-    var html = "";
-    var lang = document.documentElement.lang;
-    for (var i = 0; i < filtered.length; i++) {
-      var p = filtered[i], url = (p.url||"").trim(), role = getRole(p);
-      var deployed = url.includes(".netlify.app")||url.includes(".vercel.app")||url.includes(".github.io");
-      var gh = url.includes("github.com")?url:"";
-      html += '<div class="project-card group relative bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 hover:-translate-y-0.5 hover:border-cyan-500 transition-transform duration-300 will-change-transform flex flex-col gap-3 cursor-pointer" data-project-name="'+p.name+'" tabindex="0" aria-haspopup="dialog">';
-      html += '<div class="flex flex-col sm:flex-row gap-4">';
-      if (p.image) html += '<figure class="project-thumb no-print w-full sm:w-40 shrink-0 sm:self-start aspect-[16/10] rounded-xl overflow-hidden border border-slate-700/70 bg-slate-900/60"><img src="/gallery/project/'+p.image+'" alt="'+p.name+'" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"></figure>';
-      html += '<div class="min-w-0 flex-1 flex flex-col gap-3">';
-      html += '<div class="relative flex items-start justify-between gap-3"><div class="min-w-0 flex-1"><h3 class="text-base font-bold text-white group-hover:text-white transition-colors">'+p.name+'</h3>';
-      html += '<span class="inline-block mt-1.5 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border '+roleClass(role)+'">'+roleLabel(role, lang)+'</span></div>';
-      html += '<div class="flex gap-1.5 shrink-0 mt-1">';
-      if (deployed) html += '<a href="'+url+'" target="_blank" class="project-link p-2 rounded-xl bg-slate-700/80 border border-slate-600 text-slate-400 hover:text-cyan-300 hover:bg-slate-600 hover:border-cyan-500" title="Live site"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>';
-      if (gh) html += '<a href="'+gh+'" target="_blank" class="project-link p-2 rounded-xl bg-slate-700/80 border border-slate-600 text-slate-400 hover:text-white hover:bg-slate-600" title="Source code"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>';
-      html += '</div></div><p class="relative text-sm text-slate-300 leading-relaxed line-clamp-3">'+p.description+'</p>';
-      html += '<div class="relative flex flex-wrap gap-1.5 mt-auto pt-1">';
-      for (var j = 0; j < p.highlights.length; j++) html += '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border '+techColor(p.highlights[j])+'">'+p.highlights[j]+'</span>';
-      html += '</div></div></div></div>';
-    }
-    grid.innerHTML = html;
-  }
 
-  if (flt) {
-    var tags = techs();
-    for (var i = 0; i < tags.length; i++) {
-      (function(t) {
-        var btn = document.createElement("button");
-        btn.className = "tech-filter text-[10px] font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-400 hover:text-white hover:border-slate-500 bg-slate-800/50";
-        btn.textContent = t;
-        btn.addEventListener("click", function() {
-          btn.classList.toggle("active"); btn.classList.toggle("bg-cyan-600/20"); btn.classList.toggle("border-cyan-500/40"); btn.classList.toggle("text-cyan-300");
-          if (act.has(t)) act.delete(t); else act.add(t);
-          render();
-        });
-        flt.appendChild(btn);
-      })(tags[i]);
-    }
-  }
+    grid.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var card = target.closest("[data-project-name]");
+      if (!card) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      window.dispatchEvent(
+        new CustomEvent("open-project-modal", { detail: { projectName: card.getAttribute("data-project-name") } })
+      );
+    });
 
-  inp.addEventListener("input", function() { q = inp.value.trim(); render(); });
-  if (clear) clear.addEventListener("click", function() { inp.value=""; q=""; var bs=flt?.querySelectorAll(".tech-filter")||[]; for(var i=0;i<bs.length;i++){var b=bs[i];b.classList.remove("active","bg-cyan-600/20","border-cyan-500/40","text-cyan-300")} act.clear(); render(); inp.focus(); });
-  inp.addEventListener("keydown", function(e) { if (e.key==="Escape") { inp.value=""; q=""; render(); inp.blur(); } });
-
-  window.addEventListener('langchange', function() {
-    var lang = document.documentElement.lang;
-    if (lang === 'en' && window.__CV_EN) {
-      DATA = window.__CV_EN.projects;
-    } else {
-      DATA = projects;
-    }
-    if (_renderTimer) clearTimeout(_renderTimer);
-    _renderTimer = setTimeout(render, 50);
-  });
-
-  render();
-}
-
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-})();
+    window.addEventListener("langchange", render);
+  })();
 </script>

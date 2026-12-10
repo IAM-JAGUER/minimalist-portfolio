@@ -15,7 +15,7 @@ Eres el agente de **UI/UX** del proyecto Minimalist Portfolio. Tu función es re
 - SPA estática: `src/pages/index.astro` (Hero, Projects, Experience, About, Contact, Footer).
 - Diseño oscuro con tema claro opcional: variables CSS en `public/styles/global.css` (`[data-theme="light"]` overrides). NUNCA hardcodear colores que deban cambiar de tema.
 - Tailwind v3 (`tailwind.config.js`): colores de marca (cyan `#06b6d4`, blue, amber), breakpoint `dsm` (320px), tamaños `dsm-font`/`sm-font`/etc.
-- Layout de secciones: `max-w-[800px]`, `Section.astro` con animación de aparición (`.section.visible`).
+- Layout de secciones: `Section.astro` con 800px por defecto y variante `wide` (1120px) para el Hero; animación de aparición (`.section.visible`) salvo `reveal={false}`.
 - Impresión: `@media print` en `global.css` — debe quedar limpio para CV impreso/PDF.
 
 ## Áreas de revisión

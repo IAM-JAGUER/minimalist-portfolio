@@ -15,101 +15,74 @@ const { email, phone } = basics;
 ---
 
 <Layout title="Web Oficial">
-  <navbar id="main-nav" class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-slate-950/60 border-b border-white/5 opacity-0 -translate-y-full transition-all duration-700 ease-out will-change-transform">
-    <div id="scroll-progress" class="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-cyan-600 to-blue-600 w-full origin-left transition-transform duration-300 will-change-transform shadow-[0_0_15px_rgba(6,182,212,0.6)]" style="transform:scaleX(0)"></div>
-    <nav
-      class="container mx-auto py-4 flex justify-between items-center px-8 max-w-[900px]"
-    >
+  <navbar id="main-nav" class="site-nav fixed top-0 left-0 w-full z-50">
+    <div id="scroll-progress" class="scroll-progress absolute bottom-0 left-0 h-[2px] w-full origin-left transition-transform duration-300" style="transform:scaleX(0)" aria-hidden="true"></div>
+    <nav class="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-6 py-2 sm:px-8">
       <!-- Logo -->
-      <a href="#section1" id="nav-logo" class="group flex items-center gap-3 transition-transform duration-700 ease-out hover:scale-110 hover:rotate-2 will-change-transform">
-        <div class="relative" style="filter:drop-shadow(var(--logo-glow));transition:filter 0.5s">
-          <div class="absolute -inset-2 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-lg blur opacity-0 group-hover:opacity-40 transition-all duration-500" style="filter:drop-shadow(var(--logo-glow-hover))"></div>
-          <img src={basics.image} alt={basics.name} class="relative w-10 h-10 sm:w-12 sm:h-12 object-contain" />
-        </div>
+      <a href="#section1" id="nav-logo" class="flex shrink-0 items-center transition-opacity duration-200 hover:opacity-75">
+        <img src={basics.image} alt={basics.name} width="686" height="270" class="brand-logo h-8 w-auto sm:h-9" />
       </a>
 
-      <div class="flex items-center gap-1.5">
-        <button id="theme-toggle" class="nav-btn p-2 rounded-lg border border-slate-700 text-slate-400 hover:text-amber-300 hover:border-amber-500/40 bg-slate-800/50" data-i18n-aria-label="aria.theme" aria-label="Cambiar tema">
-          <svg id="theme-icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg id="theme-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <div class="flex items-center gap-4 md:gap-6">
+        <div class="flex items-center gap-1.5">
+          <button id="theme-toggle" class="nav-btn min-h-11 min-w-11 rounded-lg p-2.5" data-i18n-aria-label="aria.theme" aria-label="Cambiar tema" aria-pressed="false">
+            <svg id="theme-icon-sun" class="h-4 w-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="theme-icon-moon" class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+          <button id="lang-toggle" class="nav-btn min-h-11 rounded-lg px-3 py-2 text-[11px] font-semibold tracking-[0.08em]" data-i18n="lang.btn">EN</button>
+        </div>
+
+        <!-- Botón del menú hamburguesa para móviles -->
+        <button class="min-h-11 min-w-11 rounded-lg p-2.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface)] md:hidden" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" data-i18n-aria-label="aria.menu" aria-label="Abrir menú">
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
         </button>
-        <button id="lang-toggle" class="nav-btn text-[10px] font-black tracking-widest px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500 bg-slate-800/50" data-i18n="lang.btn">EN</button>
-      </div>
 
-      <!-- Botón del menú hamburguesa para móviles -->
-      <button class="sm:hidden text-white p-2 hover:bg-white/5 rounded-xl transition-colors" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" data-i18n-aria-label="aria.menu" aria-label="Abrir menú">
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16m-7 6h7"></path>
-        </svg>
-      </button>
-
-      <!-- Menú en pantallas grandes -->
-      <div class="hidden sm:block">
-        <div class="relative">
-          <ul id="menu" class="flex items-center gap-8 text-[11px] uppercase font-black tracking-[0.2em] text-gray-400">
-            <li><a href="#section1" class="nav-link hover:text-cyan-400 transition-transform hover:scale-110 will-change-transform" data-i18n="nav.home">Inicio</a></li>
-            <li><a href="#section2" class="nav-link hover:text-cyan-400 transition-transform hover:scale-110 will-change-transform" data-i18n="nav.projects">Proyectos</a></li>
-            <li><a href="#section3" class="nav-link hover:text-cyan-400 transition-transform hover:scale-110 will-change-transform" data-i18n="nav.experience">Experiencia</a></li>
-            <li><a href="#section4" class="nav-link hover:text-cyan-400 transition-transform hover:scale-110 will-change-transform" data-i18n="nav.certifications">Certificaciones</a></li>
-            <li><a href="#section5" class="nav-link hover:text-cyan-400 transition-transform hover:scale-110 will-change-transform" data-i18n="nav.about">Acerca</a></li>
-            <li><a href="#section6" class="nav-link hover:text-cyan-400 transition-transform hover:scale-110 will-change-transform" data-i18n="nav.contact">Contacto</a></li>
-          </ul>
-          <!-- Indicador activo moderno -->
-          <div id="nav-indicator" class="absolute bottom-[-14px] h-[3px] bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full opacity-0 shadow-[0_0_15px_rgba(6,182,212,0.8)] z-[60]"></div>
+        <!-- Menú en pantallas grandes -->
+        <div class="hidden md:block">
+          <div class="relative">
+            <ul id="menu" class="flex items-center gap-4 text-[13px] font-medium text-gray-400 lg:gap-8">
+              <li><a href="#section1" class="nav-link block py-2 transition-colors hover:text-cyan-400" data-i18n="nav.home">Inicio</a></li>
+              <li><a href="#section2" class="nav-link block py-2 transition-colors hover:text-cyan-400" data-i18n="nav.projects">Proyectos</a></li>
+              <li><a href="#section3" class="nav-link block py-2 transition-colors hover:text-cyan-400" data-i18n="nav.experience">Experiencia</a></li>
+              <li><a href="#section4" class="nav-link block py-2 transition-colors hover:text-cyan-400" data-i18n="nav.certifications">Certificaciones</a></li>
+              <li><a href="#section5" class="nav-link block py-2 transition-colors hover:text-cyan-400" data-i18n="nav.about">Acerca</a></li>
+              <li><a href="#section6" class="nav-link block py-2 transition-colors hover:text-cyan-400" data-i18n="nav.contact">Contacto</a></li>
+            </ul>
+            <div id="nav-indicator" class="nav-indicator absolute -bottom-1 h-[2px] rounded-full opacity-0 z-[60]"></div>
+          </div>
         </div>
       </div>
 
       <!-- Menú desplegable en móviles -->
       <ul
         id="menu-mobile"
-        class="absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-2xl border-b border-white/5 sm:hidden flex flex-col items-center py-10 gap-6 text-xs uppercase font-black tracking-[0.3em] text-gray-400"
+        class="mobile-menu absolute top-full left-0 flex w-full flex-col items-center gap-5 py-8 text-sm font-medium text-gray-400 md:hidden"
+        aria-hidden="true"
       >
-        <li><a href="#section1" class="hover:text-cyan-400" data-i18n="nav.home">Inicio</a></li>
-        <li><a href="#section2" class="hover:text-cyan-400" data-i18n="nav.projects">Proyectos</a></li>
-        <li><a href="#section3" class="hover:text-cyan-400" data-i18n="nav.experience">Experiencia</a></li>
-        <li><a href="#section4" class="hover:text-cyan-400" data-i18n="nav.certifications">Certificaciones</a></li>
-        <li><a href="#section5" class="hover:text-cyan-400" data-i18n="nav.about">Acerca</a></li>
-        <li><a href="#section6" class="hover:text-cyan-400" data-i18n="nav.contact">Contacto</a></li>
+        <li><a href="#section1" class="nav-link block py-2 hover:text-cyan-400" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="#section2" class="nav-link block py-2 hover:text-cyan-400" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="#section3" class="nav-link block py-2 hover:text-cyan-400" data-i18n="nav.experience">Experiencia</a></li>
+        <li><a href="#section4" class="nav-link block py-2 hover:text-cyan-400" data-i18n="nav.certifications">Certificaciones</a></li>
+        <li><a href="#section5" class="nav-link block py-2 hover:text-cyan-400" data-i18n="nav.about">Acerca</a></li>
+        <li><a href="#section6" class="nav-link block py-2 hover:text-cyan-400" data-i18n="nav.contact">Contacto</a></li>
       </ul>
     </nav>
   </navbar>
 
-  <div
-    id="bg-container"
-    class="fixed inset-0 z-[-2] pointer-events-none overflow-hidden bg-slate-950 opacity-0 transition-opacity duration-700 ease-in-out"
-  >
-    <!-- Malla base estática (theme-aware) -->
-    <div class="absolute inset-0" style="background-image: linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px); background-size: 40px 40px"></div>
-    
-    <!-- Malla activa iluminada por el cursor (theme-aware) -->
-    <div 
-      class="absolute inset-0 transition-colors duration-700"
-      style="background-image: linear-gradient(to right, var(--grid-line-active) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line-active) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), black, transparent); -webkit-mask-image: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), black, transparent)"
-    ></div>
-
-    <!-- Glow radial que acompaña al cursor (theme-aware) -->
-    <div id="cursor-radar" class="absolute inset-0 pointer-events-none z-[-1]" style="background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), var(--cursor-radar-color), transparent 60%); opacity:0; transition:opacity 0.8s ease"></div>
-    
-    <!-- Pulso expansivo (Malla iluminada) -->
-    <div 
-      id="grid-pulse" 
-      class="absolute inset-0 pointer-events-none z-[-1] opacity-0" 
-      style="background-image: linear-gradient(to right, var(--grid-line-active) 1.5px, transparent 1.5px), linear-gradient(to bottom, var(--grid-line-active) 1.5px, transparent 1.5px); background-size: 40px 40px; mask-image: radial-gradient(circle at var(--pulse-x) var(--pulse-y), transparent var(--pulse-inner), black var(--pulse-radius), transparent var(--pulse-outer)); -webkit-mask-image: radial-gradient(circle at var(--pulse-x) var(--pulse-y), transparent var(--pulse-inner), black var(--pulse-radius), transparent var(--pulse-outer));"
-    ></div>
-
-    <!-- Overlay de degradado para profundidad -->
-  </div>
-  <main id="main-content" class="relative w-full max-w-[800px] mx-auto">
+  <main id="main-content" class="relative w-full max-w-[1120px] mx-auto">
     <Hero />
     <Projects />
     <Experience />
@@ -120,40 +93,40 @@ const { email, phone } = basics;
   <Footer />
 
   <!-- Global Modal for Projects -->
-  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-name" aria-hidden="true" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 md:p-8 bg-black/95 backdrop-blur-xl opacity-0 transition-opacity duration-300">
-    <div class="modal-content relative bg-[#0b0e14] border border-white/10 rounded-[2.5rem] w-full max-w-6xl h-fit max-h-[90vh] overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.9)] scale-90 transition-all duration-300 will-change-transform flex flex-col md:flex-row">
-      <button class="close-modal absolute right-6 top-6 text-gray-400 hover:text-white transition-colors z-30 bg-black/40 backdrop-blur-md rounded-full p-3 border border-white/10 hover:scale-110 active:scale-95" data-i18n-aria-label="modal.close" aria-label="Cerrar">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-name" aria-hidden="true" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 md:p-8 opacity-0 transition-opacity duration-300" style="background: var(--overlay)">
+    <div class="modal-content relative w-full max-w-6xl h-fit max-h-[90vh] overflow-hidden scale-90 transition-transform duration-300 flex flex-col md:flex-row">
+      <button class="close-modal absolute right-5 top-5 z-30 rounded-full p-3" data-i18n-aria-label="modal.close" aria-label="Cerrar">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-      
-      <figure id="modal-project-img" class="md:w-3/5 min-h-[300px] md:h-auto bg-black/60 flex items-center justify-center overflow-hidden border-b md:border-b-0 md:border-r border-white/10 relative">
+
+      <figure id="modal-project-img" class="modal-figure md:w-3/5 min-h-[280px] md:h-auto flex items-center justify-center overflow-hidden relative">
         <!-- Image will be inserted here -->
       </figure>
-      
-      <div class="md:w-2/5 p-8 md:p-12 flex flex-col overflow-y-auto bg-gradient-to-br from-gray-900/40 to-black/40 custom-scrollbar">
-        <div class="mb-10">
-          <h2 id="modal-project-name" class="text-3xl md:text-5xl font-black text-white tracking-tighter mb-6 leading-none"></h2>
+
+      <div class="modal-body md:w-2/5 p-8 md:p-12 flex flex-col overflow-y-auto custom-scrollbar">
+        <div class="mb-8 pr-8">
+          <h2 id="modal-project-name" class="text-3xl lg:text-5xl font-bold tracking-tight mb-5 leading-none" style="color: var(--text-primary)"></h2>
           <div id="modal-project-highlights" class="flex flex-wrap gap-2"></div>
         </div>
-        
-        <p id="modal-project-description" class="text-base md:text-lg text-gray-400 leading-relaxed font-medium mb-12"></p>
-        
-        <div class="mt-auto space-y-10">
+
+        <p id="modal-project-description" class="text-base leading-relaxed mb-10" style="color: var(--text-secondary)"></p>
+
+        <div class="mt-auto space-y-8">
           <div id="modal-project-link"></div>
-          
-          <div class="pt-10 border-t border-white/10">
-            <p class="text-[11px] font-black uppercase tracking-[0.4em] text-gray-500 mb-8 text-center" data-i18n="modal.connect">Conectar por este proyecto</p>
-            <footer class="flex justify-center gap-8">
+
+          <div class="pt-8 modal-divider">
+            <p class="text-xs font-medium mb-6 text-center" style="color: var(--text-tertiary)" data-i18n="modal.connect">Conectar por este proyecto</p>
+            <footer class="flex justify-center gap-4">
               {email && (
-                <a href={`mailto:${email}`} class="group relative p-5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-[1.5rem] transition-transform duration-300 hover:-translate-y-2 will-change-transform" data-i18n-title="email.tooltip" title="Email">
+                <a href={`mailto:${email}`} class="modal-contact group relative" data-i18n-title="email.tooltip" data-i18n-aria-label="email.tooltip" title="Email" aria-label="Email">
                   <Mail />
-                  <span class="absolute -top-12 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-transform duration-200 bg-white text-black text-[11px] font-bold py-2 px-4 rounded-xl shadow-2xl z-50 pointer-events-none" data-i18n="email.tooltip">Email</span>
+                  <span class="modal-tooltip" data-i18n="email.tooltip">Email</span>
                 </a>
               )}
               {phone && (
-                <a href={`tel:${phone}`} class="group relative p-5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-[1.5rem] transition-transform duration-300 hover:-translate-y-2 will-change-transform" data-i18n-title="phone.tooltip" title="Teléfono">
+                <a href={`tel:${phone}`} class="modal-contact group relative" data-i18n-title="phone.tooltip" data-i18n-aria-label="phone.tooltip" title="Teléfono" aria-label="Teléfono">
                   <Phone />
-                  <span class="absolute -top-12 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-transform duration-200 bg-white text-black text-[11px] font-bold py-2 px-4 rounded-xl shadow-2xl z-50 pointer-events-none" data-i18n="phone.tooltip">Teléfono</span>
+                  <span class="modal-tooltip" data-i18n="phone.tooltip">Teléfono</span>
                 </a>
               )}
             </footer>
@@ -165,7 +138,7 @@ const { email, phone } = basics;
 </Layout>
 
 <script define:vars={{ projects, work }} is:inline>
-  window.__TR = {"es":{"meta.title":"Web Oficial • Ioan Andrés Muñoz","nav.home":"Inicio","nav.projects":"Proyectos","nav.experience":"Experiencia","nav.certifications":"Certificaciones","nav.about":"Acerca","nav.contact":"Contacto","section.projects":"Proyectos","section.experience":"Experiencia","section.certifications":"Certificaciones","section.about":"Acerca de mi","section.contact":"Contacto","certs.total":"certificados","certs.showAll":"Ver todos los certificados","certs.showLess":"Ver menos","search.placeholder":"Buscar proyecto...","search.empty":"No se encontraron proyectos","search.clear":"Limpiar filtros","search.of":"de","search.projects":"proyectos","link.live":"Sitio en vivo","link.source":"Código fuente","link.explore":"Explorar Proyecto","modal.connect":"Conectar por este proyecto","modal.close":"Cerrar","about.subtitle":"Tecnologías & Herramientas","about.summary":"Desarrollador Fullstack con más de 7 años construyendo aplicaciones web, desde interfaces en React hasta APIs y bases de datos. Especializado en productos SaaS, sistemas multiusuario y despliegues con Supabase, Astro y Node.js.","contact.email":"Correo","contact.phone":"Teléfono","duration.year":"año","duration.years":"años","duration.month":"mes","duration.months":"meses","duration.and":"y","duration.present":"Actual","aria.menu":"Abrir menú","aria.close":"Cerrar","aria.theme":"Cambiar tema","aria.scrollUp":"Subir sección","aria.scrollDown":"Bajar sección","skip.link":"Saltar al contenido","lang.btn":"EN","phone.tooltip":"Teléfono","email.tooltip":"Email","hero.title":"Desarrollador Fullstack","hero.available":"Disponible para proyectos","hero.video.aria":"Presentación en video de Ioan Andrés Muñoz","hero.cta.projects":"Ver proyectos","hero.cta.contact":"Contactarme","hero.subtitle":"React · TypeScript · Node.js","hero.description":"Desarrollo aplicaciones web modernas, desde interfaces frontend hasta APIs e integración de bases de datos. Tengo experiencia construyendo productos SaaS, sistemas multiusuario y plataformas web con autenticación, gestión de roles e integraciones externas.","about.ai.title":"Ingeniería asistida por IA","about.ai.summary":"Uso IA como parte de mi flujo de ingeniería, no como sustituto del criterio. Yo defino el alcance, las decisiones de arquitectura y los criterios de aceptación; la IA acelera la implementación y las tareas repetitivas. Cada cambio pasa por revisión humana, chequeo de tipos, build, pruebas y QA manual antes de publicarse. Trabajo con ramas aisladas, permisos acotados y límites de costo, y convierto los errores recurrentes en reglas y comprobaciones para que no vuelvan a ocurrir.","about.ai.item1":"opencode como CLI agéntico en mi IDE, con alcance, permisos y límites definidos.","about.ai.item2":"Subagentes para arquitectura, calidad, rendimiento, UX y producto; las decisiones finales son mías.","about.ai.item3":"Loops con criterios de salida: plan, implementación, verificación y revisión del diff.","about.ai.item4":"Verificación en cada cambio: tipos, build, pruebas y QA manual antes de publicar.","about.ai.item5":"Errores recurrentes convertidos en reglas y checks; revisión humana y control de costos.","filters.toggle":"Filtros por tecnología","contact.cta.title":"¿Buscas un desarrollador?","contact.cta.subtitle":"Disponible para proyectos freelance y colaboraciones","contact.cta.desc":"Cuéntame tu proyecto y te respondo en menos de 24 horas.","contact.cta.hire":"Contratarme","contact.cta.email":"Escribir por correo","contact.cta.phone":"Llamar","contact.cta.whatsapp":"WhatsApp"},"en":{"meta.title":"Official Website • Ioan Andrés Muñoz","nav.home":"Home","nav.projects":"Projects","nav.experience":"Experience","nav.certifications":"Certifications","nav.about":"About","nav.contact":"Contact","section.projects":"Projects","section.experience":"Experience","section.certifications":"Certifications","section.about":"About Me","section.contact":"Contact","certs.total":"certificates","certs.showAll":"Show all certificates","certs.showLess":"Show less","search.placeholder":"Search project...","search.empty":"No projects found","search.clear":"Clear filters","search.of":"of","search.projects":"projects","link.live":"Live site","link.source":"Source code","link.explore":"Explore Project","modal.connect":"Connect about this project","modal.close":"Close","about.subtitle":"Technologies & Tools","about.summary":"Fullstack Developer with 7+ years building web applications, from React interfaces to APIs and databases. Specialized in SaaS products, multi-user systems, and deployments with Supabase, Astro, and Node.js.","contact.email":"Email","contact.phone":"Phone","duration.year":"year","duration.years":"years","duration.month":"month","duration.months":"months","duration.and":"and","duration.present":"Present","aria.menu":"Open menu","aria.close":"Close","aria.theme":"Toggle theme","aria.scrollUp":"Scroll up","aria.scrollDown":"Scroll down","skip.link":"Skip to content","lang.btn":"ES","phone.tooltip":"Phone","email.tooltip":"Email","hero.title":"Fullstack Developer","hero.available":"Available for projects","hero.video.aria":"Video presentation by Ioan Andrés Muñoz","hero.cta.projects":"View projects","hero.cta.contact":"Contact me","hero.subtitle":"React · TypeScript · Node.js","hero.description":"I build modern web applications, from frontend interfaces to APIs and database integration. I have experience building SaaS products, multi-user systems, and web platforms with authentication, role management, and external integrations.","about.ai.title":"AI-Assisted Engineering","about.ai.summary":"I use AI as part of my engineering workflow, not as a substitute for judgment. I define scope, architecture decisions, and acceptance criteria; AI accelerates implementation and repetitive work. Every change goes through human review, type checking, builds, tests, and manual QA before it ships. I work with isolated branches, scoped permissions, and cost limits, and turn recurring mistakes into rules and checks so they do not happen again.","about.ai.item1":"opencode as an agentic CLI inside my IDE, with defined scope, permissions, and limits.","about.ai.item2":"Specialized subagents for architecture, quality, performance, UX, and product; I make the final decisions.","about.ai.item3":"Loops with exit criteria: plan, implementation, verification, and diff review.","about.ai.item4":"Verification on every change: types, build, tests, and manual QA before shipping.","about.ai.item5":"Recurring mistakes turned into rules and checks; human review and cost control.","filters.toggle":"Tech filters","contact.cta.title":"Looking for a developer?","contact.cta.subtitle":"Available for freelance projects and collaborations","contact.cta.desc":"Tell me about your project and I will reply within 24 hours.","contact.cta.hire":"Hire me","contact.cta.email":"Email me","contact.cta.phone":"Call me","contact.cta.whatsapp":"WhatsApp"}};
+  window.__TR = {"es":{"meta.title":"Web Oficial • Ioan Andrés Muñoz","nav.home":"Inicio","nav.projects":"Proyectos","nav.experience":"Experiencia","nav.certifications":"Certificaciones","nav.about":"Acerca","nav.contact":"Contacto","section.projects":"Proyectos","section.experience":"Experiencia","section.certifications":"Certificaciones","section.about":"Acerca de mí","section.contact":"Contacto","certs.total":"certificados","certs.showAll":"Ver todos los certificados","certs.showLess":"Ver menos","search.placeholder":"Buscar proyecto...","search.empty":"No se encontraron proyectos","search.clear":"Limpiar filtros","search.of":"de","search.projects":"proyectos","link.live":"Sitio en vivo","link.source":"Código fuente","link.explore":"Explorar Proyecto","modal.connect":"Conectar por este proyecto","modal.close":"Cerrar","about.subtitle":"Tecnologías & Herramientas","about.summary":"Desarrollador Fullstack con más de 7 años construyendo aplicaciones web, desde interfaces en React hasta APIs y bases de datos. Especializado en productos SaaS, sistemas multiusuario y despliegues con Supabase, Astro y Node.js.","contact.email":"Correo","contact.phone":"Teléfono","duration.year":"año","duration.years":"años","duration.month":"mes","duration.months":"meses","duration.and":"y","duration.present":"Actual","aria.menu":"Abrir menú","aria.close":"Cerrar","aria.theme":"Cambiar tema","aria.scrollUp":"Subir sección","aria.scrollDown":"Bajar sección","skip.link":"Saltar al contenido","lang.btn":"EN","phone.tooltip":"Teléfono","email.tooltip":"Email","hero.title":"Desarrollador Fullstack","hero.available":"Disponible para proyectos","hero.video.aria":"Presentación en video de Ioan Andrés Muñoz","hero.cta.projects":"Ver proyectos","hero.cta.contact":"Contactarme","hero.subtitle":"React · TypeScript · Node.js","hero.description":"Desarrollo aplicaciones web modernas, desde interfaces frontend hasta APIs e integración de bases de datos. Tengo experiencia construyendo productos SaaS, sistemas multiusuario y plataformas web con autenticación, gestión de roles e integraciones externas.","about.ai.title":"Ingeniería asistida por IA","about.ai.summary":"Uso IA como parte de mi flujo de ingeniería, no como sustituto del criterio. Yo defino el alcance, las decisiones de arquitectura y los criterios de aceptación; la IA acelera la implementación y las tareas repetitivas. Cada cambio pasa por revisión humana, chequeo de tipos, build, pruebas y QA manual antes de publicarse. Trabajo con ramas aisladas, permisos acotados y límites de costo, y convierto los errores recurrentes en reglas y comprobaciones para que no vuelvan a ocurrir.","about.ai.item1":"opencode como CLI agéntico en mi IDE, con alcance, permisos y límites definidos.","about.ai.item2":"Subagentes para arquitectura, calidad, rendimiento, UX y producto; las decisiones finales son mías.","about.ai.item3":"Loops con criterios de salida: plan, implementación, verificación y revisión del diff.","about.ai.item4":"Verificación en cada cambio: tipos, build, pruebas y QA manual antes de publicar.","about.ai.item5":"Errores recurrentes convertidos en reglas y checks; revisión humana y control de costos.","filters.toggle":"Filtros por tecnología","contact.cta.title":"¿Buscas un desarrollador?","contact.cta.subtitle":"Disponible para proyectos freelance y colaboraciones","contact.cta.desc":"Cuéntame tu proyecto y te respondo en menos de 24 horas.","contact.cta.hire":"Contratarme","contact.cta.email":"Escribir por correo","contact.cta.phone":"Llamar","contact.cta.whatsapp":"WhatsApp","footer.top":"Volver arriba","about.stack.frontend":"Frontend","about.stack.backend":"Backend y datos","about.stack.infra":"Infraestructura y servicios"},"en":{"meta.title":"Official Website • Ioan Andrés Muñoz","nav.home":"Home","nav.projects":"Projects","nav.experience":"Experience","nav.certifications":"Certifications","nav.about":"About","nav.contact":"Contact","section.projects":"Projects","section.experience":"Experience","section.certifications":"Certifications","section.about":"About Me","section.contact":"Contact","certs.total":"certificates","certs.showAll":"Show all certificates","certs.showLess":"Show less","search.placeholder":"Search project...","search.empty":"No projects found","search.clear":"Clear filters","search.of":"of","search.projects":"projects","link.live":"Live site","link.source":"Source code","link.explore":"Explore Project","modal.connect":"Connect about this project","modal.close":"Close","about.subtitle":"Technologies & Tools","about.summary":"Fullstack Developer with 7+ years building web applications, from React interfaces to APIs and databases. Specialized in SaaS products, multi-user systems, and deployments with Supabase, Astro, and Node.js.","contact.email":"Email","contact.phone":"Phone","duration.year":"year","duration.years":"years","duration.month":"month","duration.months":"months","duration.and":"and","duration.present":"Present","aria.menu":"Open menu","aria.close":"Close","aria.theme":"Toggle theme","aria.scrollUp":"Scroll up","aria.scrollDown":"Scroll down","skip.link":"Skip to content","lang.btn":"ES","phone.tooltip":"Phone","email.tooltip":"Email","hero.title":"Fullstack Developer","hero.available":"Available for projects","hero.video.aria":"Video presentation by Ioan Andrés Muñoz","hero.cta.projects":"View projects","hero.cta.contact":"Contact me","hero.subtitle":"React · TypeScript · Node.js","hero.description":"I build modern web applications, from frontend interfaces to APIs and database integration. I have experience building SaaS products, multi-user systems, and web platforms with authentication, role management, and external integrations.","about.ai.title":"AI-Assisted Engineering","about.ai.summary":"I use AI as part of my engineering workflow, not as a substitute for judgment. I define scope, architecture decisions, and acceptance criteria; AI accelerates implementation and repetitive work. Every change goes through human review, type checking, builds, tests, and manual QA before it ships. I work with isolated branches, scoped permissions, and cost limits, and turn recurring mistakes into rules and checks so they do not happen again.","about.ai.item1":"opencode as an agentic CLI inside my IDE, with defined scope, permissions, and limits.","about.ai.item2":"Specialized subagents for architecture, quality, performance, UX, and product; I make the final decisions.","about.ai.item3":"Loops with exit criteria: plan, implementation, verification, and diff review.","about.ai.item4":"Verification on every change: types, build, tests, and manual QA before shipping.","about.ai.item5":"Recurring mistakes turned into rules and checks; human review and cost control.","filters.toggle":"Tech filters","contact.cta.title":"Looking for a developer?","contact.cta.subtitle":"Available for freelance projects and collaborations","contact.cta.desc":"Tell me about your project and I will reply within 24 hours.","contact.cta.hire":"Hire me","contact.cta.email":"Email me","contact.cta.phone":"Call me","contact.cta.whatsapp":"WhatsApp","footer.top":"Back to top","about.stack.frontend":"Frontend","about.stack.backend":"Backend & data","about.stack.infra":"Infrastructure & services"}};
   const CV_EN = {"projects":[{"name":"AgendaYa","image":"agendaya.webp","url":"https://agendaya.netlify.app/","description":"Multi-role appointment scheduling SaaS with business registration, services, hours, bookings, reviews, and real-time chat. Business owner dashboard with availability management and notifications.","highlights":["React","TypeScript","Vite","Redux","Supabase","Tailwind","Netlify","PayPal"]},{"name":"Comunidad Raid Dominion","image":"rdtCommunity.avif","url":"https://raid-dominion.netlify.app/","description":"Complementary web portal for WoW community with Discord integration, Twitch streaming, YouTube content, and guild management tools.","highlights":["Web Portal","Discord","Twitch","YouTube"]},{"name":"Addon Raid Dominion","image":"rdtAddon.png","url":"https://github.com/IAM-jaguer/RaidDominion","description":"LUA addon for World of Warcraft 3.3.5a enhancing gameplay with advanced UI customizations, web portal integration, and routine automation.","highlights":["LUA"]},{"name":"LingoCraft","image":"lingocraft.webp","url":"https://lingoracft.netlify.app/","description":"Multi-tenant language learning platform with gamification (XP, streaks, achievements), PayPal subscriptions, role-based access (student/moderator/admin), tutoring via Cal.com, and structured course/lesson content.","highlights":["React","TypeScript","Vite","Supabase","Tailwind","PayPal","Framer Motion"]},{"name":"Silueta Pro","image":"siluetapro.webp","url":"https://siluetapro.netlify.app/","description":"Server-side image processing SaaS for background removal and edge polishing. Features PayPal subscriptions, Free/Premium plans with resolution limits, and Sharp-based processing pipeline.","highlights":["Astro","TypeScript","Node","Sharp","Supabase","Stripe","PayPal","Tailwind","Redis","BullMQ"]},{"name":"Defensa de la Ciudadela","image":"defensa-ciudadela.webp","url":"https://colmillo.netlify.app/juegos/defensa","description":"2D tower defense game on HTML5 Canvas with a custom sprite-based rendering engine, enemy waves with special abilities, upgradable towers with a veterancy system, dynamic inflation economy, tension-based adaptive difficulty, fog of war, and rebindable keyboard shortcuts. Participation uses daily turns persisted by IP in Supabase.","highlights":["Astro","TypeScript","JavaScript","Canvas API","Tailwind","Supabase"]},{"name":"Ruleta de la Fortuna","image":"ruleta-fortuna.webp","url":"https://colmillo.netlify.app/ruleta","description":"Weighted-symbol slot machine game with an accumulating jackpot, daily spins resetting at the Europe/Madrid timezone, IP-based persistence in Supabase, code redemption, PayPal turn purchases, and prize tickets rendered on canvas with Discord and WhatsApp webhook notifications.","highlights":["Astro","TypeScript","JavaScript","Supabase","Tailwind","PayPal","Netlify"]},{"name":"Comunidad Colmillo de Acero","image":"colmillo-acero.webp","url":"https://colmillo.netlify.app/","description":"Guild community portal with recruitment system, raid scheduler, polls, AI-powered blog (Groq), event calendar, and custom JWT admin panel.","highlights":["Astro","TypeScript","Supabase","Tailwind","Alpine.js","Discord","Twitch","YouTube"]},{"name":"Gestor de Estudiantes","image":"studentMng.png","url":"https://iam-jaguer.github.io/student-manager/","description":"Complete CRUD system for student management with PHP + JSON, responsive UI, search and filters, ideal for academic administration.","highlights":["PHP","JavaScript","HTML","CSS","JSON","CRUD"]}],"work":[{"name":"Independent Fullstack Developer","position":"Fullstack Developer","startDate":"2019-07-01","endDate":null,"highlights":["Design and develop web applications with React, TypeScript, Astro, and Node.js, from feature definition to deployment.","Build SaaS platforms with authentication, roles, and permissions using Supabase Auth and Row Level Security.","Develop and integrate REST APIs and external services to connect interfaces with the backend.","Implement subscription features and payment processing with PayPal and Stripe.","Manage repositories, environments, and deployments with GitHub and Netlify, including server-side features for images, automation, and AI."]},{"name":"CLAROS SOLUCIONES","position":"Frontend Developer","startDate":"2019-10-14","endDate":"2023-01-31","highlights":["Built web interfaces with React and reusable components focused on user needs.","Collaborated on the evolution of web applications, integrating interfaces with backend services.","Improved component structure and code maintainability.","Implemented interactive features adapted to different devices and screen sizes.","Handled bug fixes and functional adjustments during development and maintenance."]}]};
 
   window.__CV_EN = CV_EN;
@@ -205,6 +178,18 @@ const { email, phone } = basics;
     window.dispatchEvent(new CustomEvent('langchange', { detail: { lang, projects: window._projects, work: window._work } }));
   }
 
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (character) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[character];
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const saved = localStorage.getItem('portfolio-lang');
     const btn = document.getElementById('lang-toggle');
@@ -237,20 +222,16 @@ const { email, phone } = basics;
 
       document.getElementById("modal-project-name").textContent = project.name;
       const imgHtml = project.image
-        ? `<img src="/gallery/project/${project.image}" alt="${project.name}" loading="eager" decoding="async" class="w-full h-full object-contain object-top md:object-cover transition-all duration-700" />`
-        : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-cyan-500/5 to-blue-600/5"><span class="text-6xl font-black text-white/10 tracking-tighter">${project.name.split(' ').map(w => w[0]).join('').slice(0, 3)}</span></div>`;
+        ? `<img src="/gallery/project/${escapeHtml(project.image)}" alt="${escapeHtml(project.name)}" loading="eager" decoding="async" class="modal-image" />`
+        : `<div class="modal-fallback">${escapeHtml(project.name.split(' ').map(w => w[0]).join('').slice(0, 3))}</div>`;
       document.getElementById("modal-project-img").innerHTML = imgHtml;
       document.getElementById("modal-project-description").textContent = project.description;
       document.getElementById("modal-project-link").innerHTML = url
-        ? `<a target="_blank" rel="noopener" href="${url}" class="inline-flex items-center justify-center w-full px-10 py-5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-black uppercase tracking-[0.3em] rounded-2xl transition-colors shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:shadow-[0_0_50px_rgba(6,182,212,0.6)]" data-i18n="${linkKey}">${t[linkKey]}</a>`
+        ? `<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(url)}" class="modal-primary" data-i18n="${linkKey}">${escapeHtml(t[linkKey])}</a>`
         : "";
-      
-      document.getElementById("modal-project-highlights").innerHTML = 
-        project.highlights.map(h => `
-          <span class="text-[10px] font-black uppercase tracking-widest text-cyan-400 px-3 py-1.5 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
-            ${h}
-          </span>
-        `).join("");
+
+      document.getElementById("modal-project-highlights").innerHTML =
+        project.highlights.map(h => `<span class="modal-tag">${escapeHtml(h)}</span>`).join("");
 
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -290,22 +271,18 @@ const { email, phone } = basics;
       if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
     });
 
-    var LH = window.__LH;
-
-    window.addEventListener('langchange', (e) => {
-      const lang = e.detail.lang;
-      const t = window.__TR[lang];
-      const workData = e.detail.work;
-
-      const list = document.getElementById('experience-list');
-      if (list && workData) {
-        list.innerHTML = workData.map(w => {
-          const dur = LH.formatDuration(w.startDate, w.endDate, t);
-          return `<article class="exp-card group relative bg-slate-800/60 border border-slate-700/80 rounded-2xl p-5 hover:-translate-y-0.5 hover:border-cyan-500 transition-transform duration-300 will-change-transform flex flex-col gap-3">
-            <div class="flex items-start justify-between gap-4"><div class="min-w-0 flex-1"><h3 class="text-base font-bold text-white group-hover:text-white transition-colors">${w.name}</h3><p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-0.5">${w.position}</p></div>
-            <div class="flex flex-col items-end shrink-0 gap-1"><span class="exp-duration text-[10px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded-md whitespace-nowrap">${dur}</span><span class="text-[10px] text-slate-500 font-medium whitespace-nowrap"><time datetime="${w.startDate}">${w.startDate.slice(0,7)}</time> — <span class="exp-end">${w.endDate ? '<time datetime="'+w.endDate+'">'+w.endDate.slice(0,7)+'</time>' : t['duration.present']}</span></span></div></div>
-            <ul class="flex flex-col gap-2 mt-1">${w.highlights.map(h => `<li class="flex gap-2.5 text-sm text-slate-300 leading-relaxed"><span class="text-cyan-500/60 mt-1.5 shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span><span>${h}</span></li>`).join('')}</ul></article>`;
-        }).join('');
+    modal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !modal.classList.contains('active')) return;
+      const focusables = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
 
@@ -317,9 +294,10 @@ const { email, phone } = basics;
     const moonIcon = document.getElementById('theme-icon-moon');
     function setTheme(t) {
       document.documentElement.setAttribute('data-theme', t);
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f8fafc' : '#0f192b');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f8fafc' : '#020617');
       sunIcon?.classList.toggle('hidden', t === 'dark');
       moonIcon?.classList.toggle('hidden', t === 'light');
+      themeBtn?.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
       try { localStorage.setItem('portfolio-theme', t); } catch {}
     }
     const savedTheme = localStorage.getItem('portfolio-theme');
@@ -338,151 +316,171 @@ const { email, phone } = basics;
       if (e.target === modal) closeModal();
     });
     
-    // Scroll progress & Radar effect
     const scrollProgress = document.getElementById("scroll-progress");
-    const cursorRadar = document.getElementById("cursor-radar");
-    const gridPulse = document.getElementById("grid-pulse");
-    const navLogo = document.getElementById("nav-logo");
-    const heroVideo = document.getElementById("hero-video");
-    const mainNav = document.getElementById("main-nav");
-    const bgContainer = document.getElementById("bg-container");
-    const heroContent = document.getElementById("hero-content");
-
-    // Secuencia de entrada coordinada (Máx 2.5s total)
-    // 1. Entrada simultánea de Navbar y Malla (0s -> 1s)
-    setTimeout(() => {
-      // Navbar
-      mainNav?.classList.remove("opacity-0", "-translate-y-full");
-      mainNav?.classList.add("opacity-100", "translate-y-0");
-      
-      // Malla (BG Container)
-      if (bgContainer) {
-        bgContainer.classList.remove("opacity-0");
-        bgContainer.classList.add("opacity-100");
-      }
-    }, 100);
-
-    // 2. Aparición del Hero y el Pulso inicial (0.8s -> 1.8s)
-    setTimeout(() => {
-      if (heroContent) {
-        heroContent.classList.remove("opacity-0");
-        heroContent.classList.add("opacity-100");
-      }
-      triggerPulse(window.innerWidth / 2, window.innerHeight / 3);
-    }, 300);
-
-    let pulseAnimId = null;
-    let pulseStartTime = 0;
-    const pulseDuration = 10000; // ms (Extremadamente lento)
-
-    function animatePulse(timestamp) {
-      if (!pulseStartTime) pulseStartTime = timestamp;
-      const elapsed = timestamp - pulseStartTime;
-      const progress = elapsed / pulseDuration;
-
-      if (progress < 1) {
-        // Curva de aceleración muy gradual (Quad out)
-        const easeOut = 1 - Math.pow(1 - progress, 2);
-        const radius = easeOut * 4000; // Radio final más amplio para cubrir todo muy despacio
-        const width = 300 * (1 - progress); // Anillo más ancho para mayor visibilidad en cámara lenta
-        
-        gridPulse.style.opacity = (0.5 * (1 - progress)).toString();
-        gridPulse.style.setProperty('--pulse-radius', `${radius}px`);
-        gridPulse.style.setProperty('--pulse-inner', `${radius - width}px`);
-        gridPulse.style.setProperty('--pulse-outer', `${radius + width}px`);
-        
-        pulseAnimId = requestAnimationFrame(animatePulse);
-      } else {
-        gridPulse.style.opacity = "0";
-        pulseStartTime = 0;
-        pulseAnimId = null;
-      }
-    }
-
-    function triggerPulse(eOrX, y) {
-      if (!gridPulse) return;
-      
-      let xPos, yPos;
-      
-      if (eOrX && typeof eOrX === 'object' && 'clientX' in eOrX) {
-        // Es un evento
-        const rect = gridPulse.getBoundingClientRect();
-        xPos = eOrX.clientX - rect.left;
-        yPos = eOrX.clientY - rect.top;
-      } else {
-        // Son coordenadas directas
-        xPos = eOrX || window.innerWidth / 2;
-        yPos = y || window.innerHeight / 2;
-      }
-      
-      gridPulse.style.setProperty('--pulse-x', `${xPos}px`);
-      gridPulse.style.setProperty('--pulse-y', `${yPos}px`);
-      
-      // Reiniciar animación si ya hay una en curso
-      if (pulseAnimId) {
-        cancelAnimationFrame(pulseAnimId);
-        pulseStartTime = 0;
-      }
-      
-      pulseAnimId = requestAnimationFrame(animatePulse);
-    }
-
-    navLogo?.addEventListener('mouseenter', triggerPulse);
-    heroVideo?.addEventListener('mouseenter', triggerPulse);
-
-    // Seguimiento del cursor para el efecto de radar (throttled + idle timeout)
-    let mouseRaf = null;
-    let mouseTimer = null;
-    window.addEventListener('mousemove', (e) => {
-      if (mouseTimer) clearTimeout(mouseTimer);
-      if (cursorRadar) cursorRadar.style.opacity = "1";
-      if (mouseRaf) return;
-      mouseRaf = requestAnimationFrame(() => {
-        mouseRaf = null;
-        const x = e.clientX;
-        const y = e.clientY;
-        if (cursorRadar) {
-          cursorRadar.style.setProperty('--mouse-x', `${x}px`);
-          cursorRadar.style.setProperty('--mouse-y', `${y}px`);
-        }
-        document.documentElement.style.setProperty('--mouse-x', `${x}px`);
-        document.documentElement.style.setProperty('--mouse-y', `${y}px`);
-      });
-      mouseTimer = setTimeout(() => {
-        if (cursorRadar) cursorRadar.style.opacity = "0";
-        mouseTimer = null;
-      }, 2000);
-    });
-
-    let hasScrolledDown = false;
-    let _scrollRaf2 = null;
+    let _scrollRaf = null;
     window.addEventListener('scroll', () => {
-      if (_scrollRaf2) return;
-      _scrollRaf2 = requestAnimationFrame(() => {
-        _scrollRaf2 = null;
+      if (_scrollRaf) return;
+      _scrollRaf = requestAnimationFrame(() => {
+        _scrollRaf = null;
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (winScroll / height) * 100;
-        
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
         if (scrollProgress) {
           scrollProgress.style.transform = "scaleX(" + (scrolled / 100) + ")";
-        }
-
-        if (winScroll > 200) {
-          hasScrolledDown = true;
-        }
-
-        if (winScroll === 0 && hasScrolledDown) {
-          triggerPulse(window.innerWidth / 2, window.innerHeight / 3);
-          hasScrolledDown = false;
         }
       });
     });
   });
 </script>
 
-<style>
-  #project-modal.active { opacity: 1; }
-  .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+<style is:global>
+  #project-modal.active {
+    opacity: 1;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-hover);
+    border-radius: 10px;
+  }
+
+  .modal-content {
+    background: var(--bg-modal);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  }
+
+  .modal-figure {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .modal-body {
+    background: var(--bg-modal);
+  }
+
+  .close-modal {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-tertiary);
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .close-modal:hover {
+    border-color: var(--text-tertiary);
+    color: var(--text-primary);
+  }
+
+  .modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top;
+  }
+
+  .modal-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-size: 3rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-tag {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-tertiary);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .modal-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--text-primary);
+    color: var(--bg-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .modal-primary:hover {
+    background: var(--accent-color);
+    color: var(--bg-body);
+  }
+
+  .modal-divider {
+    border-top: 1px solid var(--border-color);
+  }
+
+  .modal-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .modal-contact:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+  }
+
+  .modal-tooltip {
+    position: absolute;
+    top: -2.5rem;
+    left: 50%;
+    z-index: 50;
+    padding: 0.4rem 0.65rem;
+    border-radius: 0.4rem;
+    background: var(--text-primary);
+    color: var(--bg-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0.25rem);
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .modal-contact:hover .modal-tooltip,
+  .modal-contact:focus-visible .modal-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (min-width: 768px) {
+    .modal-figure {
+      border-right: 1px solid var(--border-color);
+      border-bottom: 0;
+    }
+
+    .modal-image {
+      object-fit: cover;
+    }
+  }
 </style>

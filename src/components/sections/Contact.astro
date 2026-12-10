@@ -1,161 +1,235 @@
 ---
 import { basics } from "@cv";
 import Section from "@/components/Section.astro";
-import Mail from "@/icons/Mail.astro";
-import Phone from "@/icons/Phone.astro";
-import WhatsApp from "@/icons/WhatsApp.astro";
-import GitHub from "@/icons/GitHub.astro";
-import LinkedIn from "@/icons/LinkedIn.astro";
+import ArrowUpRight from "@/icons/ArrowUpRight.astro";
 
-import Twitch from "@/icons/Twitch.astro";
-import Youtube from "@/icons/Youtube.astro";
-import TikTok from "@/icons/TikTok.astro";
-import Facebook from "@/icons/Facebook.astro";
-
-const { name, profiles, phone, email } = basics;
+const { profiles, phone, email } = basics;
 
 const whatsappNumber = phone?.replace(/[^\d]/g, "").replace(/^\+/, "") || "";
 const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
-
-const SOCIAL_ICONS: Record<string, any> = {
-  GitHub,
-  LinkedIn,
-  Twitch,
-  Youtube,
-  TikTok,
-  Facebook,
-};
-
 ---
+
 <Section title="Contacto" id="section6" i18n="section.contact">
-  <div class="flex flex-col items-center gap-16 mt-6">
-    <!-- Versión de impresión: Enlaces y números de texto -->
-    <div class="hidden print:flex flex-col gap-4 w-full text-sm text-gray-800 font-medium">
-      {email && (
-        <p class="flex items-center gap-3">
-          <span class="font-black uppercase tracking-widest text-[10px] text-gray-500 min-w-[100px]">Email:</span> {email}
-        </p>
+  <div class="hidden print:flex print:flex-col print:gap-3 print:text-sm print:text-gray-800 print:font-medium">
+    {email && (
+      <p class="flex items-center gap-3">
+        <span class="min-w-[100px] text-[10px] font-black uppercase tracking-widest text-gray-500" data-i18n="contact.email">Correo</span>
+        {email}
+      </p>
+    )}
+    {phone && (
+      <p class="flex items-center gap-3">
+        <span class="min-w-[100px] text-[10px] font-black uppercase tracking-widest text-gray-500" data-i18n="contact.phone">Teléfono</span>
+        {phone}
+      </p>
+    )}
+    {profiles.map(({ network, url }) => (
+      <p class="flex items-center gap-3">
+        <span class="min-w-[100px] text-[10px] font-black uppercase tracking-widest text-gray-500">{network}</span>
+        {url}
+      </p>
+    ))}
+  </div>
+
+  <div class="contact no-print">
+    <div class="contact-intro">
+      <h3 class="contact-title" data-i18n="contact.cta.title">¿Buscas un desarrollador?</h3>
+      <p class="contact-description" data-i18n="contact.cta.desc">Cuéntame tu proyecto y te respondo en menos de 24 horas.</p>
+      <p class="contact-availability" data-i18n="contact.cta.subtitle">Disponible para proyectos freelance y colaboraciones</p>
+    </div>
+
+    {email && (
+      <a href={`mailto:${email}`} class="contact-email">
+        <span class="contact-email-copy">
+          <span class="contact-email-label" data-i18n="contact.cta.email">Escribir por correo</span>
+          <span class="contact-email-value">{email}</span>
+        </span>
+        <ArrowUpRight />
+      </a>
+    )}
+
+    <div class="contact-links">
+      {whatsappUrl && (
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="contact-link">
+          <span class="contact-link-copy">
+            <span class="contact-link-label" data-i18n="contact.cta.whatsapp">WhatsApp</span>
+            <span class="contact-link-meta">{phone}</span>
+          </span>
+          <ArrowUpRight />
+        </a>
       )}
       {phone && (
-        <p class="flex items-center gap-3">
-          <span class="font-black uppercase tracking-widest text-[10px] text-gray-500 min-w-[100px]">Teléfono:</span> {phone}
-        </p>
+        <a href={`tel:${phone}`} class="contact-link">
+          <span class="contact-link-copy">
+            <span class="contact-link-label" data-i18n="contact.cta.phone">Llamar</span>
+            <span class="contact-link-meta">{phone}</span>
+          </span>
+          <ArrowUpRight />
+        </a>
       )}
       {profiles.map(({ network, url }) => (
-        <p class="flex items-center gap-3">
-          <span class="font-black uppercase tracking-widest text-[10px] text-gray-500 min-w-[100px]">{network}:</span> {url}
-        </p>
+        <a href={url} target="_blank" rel="noopener noreferrer" class="contact-link">
+          <span class="contact-link-copy">
+            <span class="contact-link-label">{network}</span>
+          </span>
+          <ArrowUpRight />
+        </a>
       ))}
-    </div>
-
-    <!-- Redes y Contacto Directo -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full no-print">
-      {
-        email && (
-          <a
-            class="group relative flex flex-col items-center gap-4 p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 hover:border-cyan-500 transition-transform duration-300 hover:-translate-y-1 will-change-transform shadow-xl hover:shadow-cyan-500/10"
-            href={`mailto:${email}`}
-            data-i18n-title="email.tooltip"
-            title={`Enviar correo electronico a ${name}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="p-3 bg-cyan-500/10 rounded-2xl group-hover:scale-110 transition-transform duration-300 will-change-transform">
-              <Mail />
-            </div>
-            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 group-hover:text-cyan-400 transition-colors" data-i18n="contact.email">Correo</span>
-          </a>
-        )
-      }
-      {
-        phone && (
-          <a
-            class="group relative flex flex-col items-center gap-4 p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 hover:border-cyan-500 transition-transform duration-300 hover:-translate-y-1 will-change-transform shadow-xl hover:shadow-cyan-500/10"
-            href={`tel:${phone}`}
-            data-i18n-title="phone.tooltip"
-            title={`Llamar a ${name}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="p-3 bg-cyan-500/10 rounded-2xl group-hover:scale-110 transition-transform duration-300">
-              <Phone />
-            </div>
-            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 group-hover:text-cyan-400 transition-colors" data-i18n="contact.phone">Teléfono</span>
-          </a>
-        )
-      }
-      {
-        profiles
-          .filter(({ network }) => SOCIAL_ICONS[network])
-          .map(({ network, url }) => {
-            const Icon = SOCIAL_ICONS[network];
-            return (
-                <a
-                  class="group relative flex flex-col items-center gap-4 p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 hover:border-cyan-500 transition-transform duration-300 hover:-translate-y-1 will-change-transform shadow-xl hover:shadow-cyan-500/10"
-                  href={`${url}`}
-                  title={`Perfil de ${network}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <div class="p-3 bg-cyan-500/10 rounded-2xl group-hover:scale-110 transition-transform duration-300 will-change-transform">
-                  <Icon />
-                </div>
-                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 group-hover:text-cyan-400 transition-colors">{network}</span>
-              </a>
-            );
-          })
-      }
-    </div>
-
-    <!-- CTA de contratación -->
-    <div class="w-full no-print">
-      <div class="bg-gradient-to-br from-cyan-900/10 via-slate-900/40 to-blue-900/10 border border-white/5 rounded-[2.5rem] p-8 md:p-12 backdrop-blur-sm overflow-hidden relative group">
-        <div class="absolute -top-24 -right-24 w-64 h-64 bg-cyan-600/10 rounded-full blur-3xl group-hover:bg-cyan-600/20 transition-colors duration-700"></div>
-        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl group-hover:bg-blue-600/20 transition-colors duration-700"></div>
-
-        <div class="relative z-10 text-center mb-12">
-          <h3 class="text-xs font-black uppercase tracking-[0.4em] text-cyan-400 mb-3" data-i18n="contact.cta.subtitle">Disponible para proyectos freelance y colaboraciones</h3>
-          <p class="text-2xl md:text-3xl font-black text-white tracking-tighter mb-4" data-i18n="contact.cta.title">¿Buscas un desarrollador?</p>
-          <p class="text-sm text-gray-400 font-medium max-w-md mx-auto leading-relaxed" data-i18n="contact.cta.desc">Cuéntame tu proyecto y te respondo en menos de 24 horas.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-          {whatsappUrl && (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex flex-col items-center justify-center gap-3 w-full py-6 bg-[#25D366]/15 border border-[#25D366]/40 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-[#25D366]/25 hover:border-[#25D366] hover:-translate-y-0.5 transition-all duration-300 shadow-xl"
-            >
-              <WhatsApp />
-              <span class="text-sm font-black normal-case tracking-normal" data-i18n="contact.cta.whatsapp">WhatsApp</span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">{phone}</span>
-            </a>
-          )}
-          {email && (
-            <a
-              href={`mailto:${email}?subject=${encodeURIComponent("Propuesta de proyecto")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex flex-col items-center justify-center gap-3 w-full py-6 bg-white text-black text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-cyan-500 hover:text-white hover:-translate-y-0.5 transition-all duration-300 shadow-xl"
-            >
-              <span class="flex items-center gap-2 text-sm font-black normal-case tracking-normal"><Mail /> <span data-i18n="contact.cta.hire">Contratarme</span></span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 group-hover:text-white transition-colors" data-i18n="contact.cta.email">Escribir por correo</span>
-            </a>
-          )}
-          {phone && (
-            <a
-              href={`tel:${phone}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex flex-col items-center justify-center gap-3 w-full py-6 bg-black/40 border border-white/10 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:border-cyan-500 hover:bg-cyan-600/20 hover:-translate-y-0.5 transition-all duration-300 shadow-xl"
-            >
-              <span class="flex items-center gap-2 text-sm font-black normal-case tracking-normal"><Phone /> <span data-i18n="contact.cta.phone">Llamar</span></span>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">{phone}</span>
-            </a>
-          )}
-        </div>
-      </div>
     </div>
   </div>
 </Section>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 2.5rem);
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  .contact-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .contact-description {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .contact-availability {
+    margin: 0;
+    color: var(--text-tertiary);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .contact-email {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-email-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .contact-email-label {
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .contact-email-value {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .contact-email:hover .contact-email-value {
+    color: var(--accent-color);
+  }
+
+  .contact-email svg,
+  .contact-link svg {
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    transition: color 180ms ease;
+  }
+
+  .contact-email:hover svg,
+  .contact-link:hover svg {
+    color: var(--accent-color);
+  }
+
+  .contact-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--border-color);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-link-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .contact-link-label {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+
+  .contact-link-meta {
+    overflow: hidden;
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .contact-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+  }
+
+  @media print {
+    .contact-title {
+      color: #000 !important;
+    }
+
+    .contact-description,
+    .contact-availability,
+    .contact-email-label,
+    .contact-link-label,
+    .contact-link-meta {
+      color: #000 !important;
+    }
+  }
+</style>

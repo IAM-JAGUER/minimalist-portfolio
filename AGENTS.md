@@ -13,10 +13,12 @@ Portafolio web de una sola página construido con **Astro 4 + TypeScript + Tailw
 ## Comandos
 
 ```bash
-npm run dev      # Servidor de desarrollo
+npm run dev      # Servidor de desarrollo (0.0.0.0, accesible en red local)
 npm run build    # Verificación de tipos + build  →  astro check && astro build
-npm run preview  # Previsualizar el build de producción
+npm run preview  # Previsualizar el build (0.0.0.0, accesible en red local)
 ```
+
+**Preview y servidores:** nunca detener un servidor de live preview en ejecución. Las pruebas y builds deben hacerse en un sandbox aparte (por ejemplo `/tmp/...`) y en un puerto alternativo. El preview siempre debe escuchar en `0.0.0.0` para poder abrirse desde un móvil en la misma red.
 
 ## Arquitectura
 

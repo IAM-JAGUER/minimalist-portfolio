@@ -1,46 +1,96 @@
 ---
-import { basics, hero } from "@cv";
+import { basics, hero, projects } from "@cv";
 import Section from "@/components/Section.astro";
-import { techColor } from "@/lib/shared.js";
-import Mail from "@/icons/Mail.astro";
-import Phone from "@/icons/Phone.astro";
-import GitHub from "@/icons/GitHub.astro";
-import LinkedIn from "@/icons/LinkedIn.astro";
-import WorldMap from "@/icons/WorldMap.astro";
-import Twitch from "@/icons/Twitch.astro";
-import Youtube from "@/icons/Youtube.astro";
-import TikTok from "@/icons/TikTok.astro";
-import Facebook from "@/icons/Facebook.astro";
+import { getRole, roleLabel } from "@/lib/shared.js";
 
-const { name, location, profiles, phone, email } = basics;
-const { title, subtitle, description, tags } = hero;
+const { name, location, profiles } = basics;
 const { city, region, countryCode } = location;
+const { title, subtitle, description } = hero;
 
-const SOCIAL_ICONS: Record<string, any> = {
-  GitHub,
-  LinkedIn,
-  Twitch,
-  Youtube,
-  TikTok,
-  Facebook,
-};
+const featuredNames = ["AgendaYa", "LingoCraft", "Comunidad Colmillo de Acero"];
+const featured = featuredNames.flatMap((projectName) => {
+  const project = projects.find((item) => item.name === projectName);
+  return project ? [project] : [];
+});
 
+const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || network === "LinkedIn");
 ---
-<Section id="section1">
-  <div id="hero-content" class="flex flex-col items-center pb-12 opacity-0 translate-y-8 transition-all duration-1000 ease-out print:opacity-100 print:transform-none print:justify-center print:min-h-screen" style="will-change:transform,opacity">
-    <figure class="relative w-full max-w-xl sm:max-w-2xl mb-4 print:hidden">
-      <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+
+<Section id="section1" wide full>
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="hero-title">{name}</h1>
+        <p class="hero-role" data-i18n="hero.title">{title}</p>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">{subtitle}</p>
+        <p class="hero-description" data-i18n="hero.description">{description}</p>
+
+        <div class="hero-actions no-print">
+          <a href="#section2" class="hero-action hero-action-primary">
+            <span data-i18n="hero.cta.projects">Ver proyectos</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+          </a>
+          <a href="#section6" class="hero-action hero-action-secondary">
+            <span data-i18n="hero.cta.contact">Contactarme</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="hero-status">
+            <span class="hero-status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.available">Disponible para proyectos</span>
+          </span>
+          <span>{city}, {region}, {countryCode}</span>
+          {socialProfiles.length > 0 && (
+            <span class="hero-social">
+              {socialProfiles.map(({ network, url }) => (
+                <a href={url} target="_blank" rel="noopener noreferrer">{network}</a>
+              ))}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div class="hero-work no-print">
+        <h2 class="sr-only" data-i18n="section.projects">Proyectos</h2>
+        <div class="hero-work-grid">
+          {featured.map((project) => {
+            const role = getRole(project);
+            return (
+              <button type="button" class="hero-work-item" data-hero-project={project.name}>
+                <span class="hero-work-frame">
+                  <img
+                    src={`/gallery/project/${project.image}`}
+                    alt=""
+                    width="1280"
+                    height="853"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </span>
+                <span class="hero-work-caption">
+                  <span class="hero-work-name">{project.name}</span>
+                  <span class="hero-work-tech" data-hero-role={role} aria-hidden="true">
+                    {roleLabel(role, "es")}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <figure class="hero-video no-print">
         <video
           id="hero-video"
-          class="block w-full aspect-video object-cover"
+          class="hero-video-player"
           src="/videos/sobre-mi.mp4"
           poster="/videos/sobre-mi-poster.jpg"
-          autoplay
-          muted
-          loop
-          playsinline
           controls
-          preload="metadata"
+          playsinline
+          preload="none"
           data-src-es="/videos/sobre-mi.mp4"
           data-src-en="/videos/sobre-mi-en.mp4"
           data-poster-es="/videos/sobre-mi-poster.jpg"
@@ -50,186 +100,392 @@ const SOCIAL_ICONS: Record<string, any> = {
         >
           Tu navegador no soporta video HTML5.
         </video>
-      </div>
-    </figure>
-    
-    <div class="flex flex-col items-center gap-y-6 text-center mt-2">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 no-print px-3.5 py-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.28em] text-cyan-300">
-          <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-60"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-cyan-400"></span>
-          </span>
-          <span data-i18n="hero.available">Disponible para proyectos</span>
-        </div>
-        <h1 class="text-[1.8rem] sm:text-[2rem] font-black tracking-tighter text-white bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-500 print:text-black print:bg-none print:text-4xl" data-i18n="hero.title">
-          {title}
-        </h1>
-        <p class="text-cyan-400 font-black text-[.65rem] sm:text-sm tracking-[0.25em] drop-shadow-[0_0_10px_rgba(6,182,212,0.5)] print:text-gray-700 print:drop-shadow-none" data-i18n="hero.subtitle">
-          {subtitle}
-        </p>
-      </div>
-
-      <p class="max-w-2xl text-sm sm:text-base text-gray-400 leading-relaxed font-medium print:text-gray-700" data-i18n="hero.description">
-        {description}
-      </p>
-
-      <ul class="flex flex-wrap justify-center gap-2.5">
-        {tags.map((tag) => (
-          <li class={`text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border ${techColor(tag)}`}>{tag}</li>
-        ))}
-      </ul>
-
-      <div class="flex items-center gap-3 text-[10px] sm:text-xs font-black text-gray-400 uppercase tracking-[0.3em] bg-white/5 py-2 px-6 rounded-2xl border border-white/10 backdrop-blur-md print:bg-none print:border-none print:text-gray-600">
-        <span class="no-print"><WorldMap /></span>
-        <span>{city}, {region}</span>
-        <span class="text-amber-500">•</span>
-        <span>{countryCode}</span>
-      </div>
-
-      <!-- Versión de impresión: Información de contacto en texto -->
-      <div class="hidden print:block w-full mt-8">
-        <div class="flex flex-col gap-2 text-sm text-gray-800 font-medium items-center">
-          {email && (
-            <p class="flex justify-center items-center gap-2">
-              <span class="font-black uppercase tracking-widest text-[9px] text-gray-500">Email:</span> {email}
-            </p>
-          )}
-          {phone && (
-            <p class="flex justify-center items-center gap-2">
-              <span class="font-black uppercase tracking-widest text-[9px] text-gray-500">Teléfono:</span> {phone}
-            </p>
-          )}
-          {profiles.map(({ network, url }) => (
-            <p class="flex justify-center items-center gap-2">
-              <span class="font-black uppercase tracking-widest text-[9px] text-gray-500">{network}:</span> {url}
-            </p>
-          ))}
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-3 no-print">
-        <a href="#section2" class="group inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-600 text-white text-[10px] font-black uppercase tracking-[0.25em] rounded-xl hover:bg-cyan-500 shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:shadow-[0_0_40px_rgba(6,182,212,0.55)] transition-all duration-300 hover:-translate-y-0.5 will-change-transform">
-          <span data-i18n="hero.cta.projects">Ver proyectos</span>
-          <svg class="w-3 h-3 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-        </a>
-        <a href="#section6" class="inline-flex items-center px-5 py-2.5 bg-white/5 border border-white/10 text-slate-300 text-[10px] font-black uppercase tracking-[0.25em] rounded-xl hover:text-white hover:border-cyan-500/50 hover:bg-white/10 transition-colors duration-300">
-          <span data-i18n="hero.cta.contact">Contactarme</span>
-        </a>
-      </div>
-
-      <div class="flex flex-row flex-wrap justify-center gap-3 mt-6 no-print">
-        {
-          email && (
-              <a
-                class="group relative p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-[1.5rem] transition-transform duration-300 hover:-translate-y-2 will-change-transform shadow-xl hover:shadow-cyan-500/20"
-                href={`mailto:${email}`}
-                data-i18n-title="email.tooltip"
-                title={`Enviar correo electronico a ${name}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Mail />
-                <span class="absolute -top-14 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-transform duration-200 bg-slate-900/95 backdrop-blur-md text-white text-[11px] font-bold py-2 px-4 rounded-xl border border-white/20 shadow-2xl z-50 pointer-events-none whitespace-nowrap" data-i18n="email.tooltip">
-                  Email
-                </span>
-              </a>
-            )
-          }
-          {
-            phone && (
-              <a
-                class="group relative p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-[1.5rem] transition-transform duration-300 hover:-translate-y-2 will-change-transform shadow-xl hover:shadow-cyan-500/20"
-                href={`tel:${phone}`}
-                data-i18n-title="phone.tooltip"
-                title={`Llamar a ${name}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Phone />
-                <span class="absolute -top-14 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-transform duration-200 bg-slate-900/95 backdrop-blur-md text-white text-[11px] font-bold py-2 px-4 rounded-xl border border-white/20 shadow-2xl z-50 pointer-events-none whitespace-nowrap" data-i18n="phone.tooltip">
-                  Teléfono
-                </span>
-              </a>
-            )
-          }
-          {
-            profiles
-              .filter(({ network }) => SOCIAL_ICONS[network])
-              .map(({ network, url }) => {
-                const Icon = SOCIAL_ICONS[network];
-                return (
-                  <a
-                    class="group relative p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-[1.5rem] transition-transform duration-300 hover:-translate-y-2 will-change-transform shadow-xl hover:shadow-cyan-500/20"
-                    href={`${url}`}
-                    title={`Perfil de ${network}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon />
-                    <span class="absolute -top-14 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-transform duration-200 bg-slate-900/95 backdrop-blur-md text-white text-[11px] font-bold py-2 px-4 rounded-xl border border-white/20 shadow-2xl z-50 pointer-events-none whitespace-nowrap">
-                      {network}
-                    </span>
-                  </a>
-                );
-              })
-        }
-      </div>
+        <figcaption class="hero-video-caption" data-i18n="hero.video.aria">
+          Presentación en video de Ioan Andrés Muñoz
+        </figcaption>
+      </figure>
     </div>
   </div>
 </Section>
 
-<style>
-  footer a {
+<style is:global>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "work" "video";
+    align-items: start;
+    row-gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .hero-copy {
+    grid-area: copy;
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .hero-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 760;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .hero-role {
+    margin: 1.25rem 0 0;
+    color: var(--text-secondary);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .hero-subtitle {
+    margin: 0.45rem 0 0;
+    color: var(--text-tertiary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .hero-description {
+    max-width: 58ch;
+    margin: 1.5rem 0 0;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .hero-action-primary {
+    background: var(--text-primary);
+    color: var(--bg-body);
+  }
+
+  .hero-action-primary:hover {
+    background: var(--accent-color);
+    color: var(--bg-body);
+  }
+
+  .hero-action-secondary {
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  .hero-action-secondary:hover {
+    border-color: var(--text-tertiary);
+    color: var(--text-primary);
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.75rem;
+    color: var(--text-tertiary);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-status-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--accent-color);
+  }
+
+  .hero-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-decoration-color: var(--border-hover);
+    text-underline-offset: 3px;
+  }
+
+  .hero-meta a:hover {
+    color: var(--accent-color);
+  }
+
+  .hero-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .hero-work {
+    grid-area: work;
+    width: 100%;
+  }
+
+  .hero-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .hero-work-item {
+    grid-column: span 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .hero-work-item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-work-frame {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--bg-surface);
+  }
+
+  .hero-work-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    .hero-work-item:hover .hero-work-frame img {
+      transform: scale(1.015);
+    }
+  }
+
+  .hero-work-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: 0.55rem;
+  }
+
+  .hero-work-name {
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-work-tech {
+    color: var(--text-tertiary);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .hero-video {
+    grid-area: video;
+    width: 100%;
+    max-width: 22rem;
+    margin: 0;
+  }
+
+  .hero-video-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--bg-surface);
+  }
+
+  .hero-video-caption {
+    margin-top: 0.55rem;
+    color: var(--text-tertiary);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 640px) {
+    .hero-work-caption {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .hero-work-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hero-work-tech {
+      flex: 0 0 auto;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-areas: "copy work" "video work";
+      column-gap: clamp(3rem, 5vw, 5rem);
+      row-gap: 1.75rem;
+    }
+  }
+
+  .js .hero-copy,
+  .js .hero-work,
+  .js .hero-video {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .js .hero.hero-ready .hero-copy,
+  .js .hero.hero-ready .hero-work,
+  .js .hero.hero-ready .hero-video {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js .hero.hero-ready .hero-work {
+    transition-delay: 80ms;
+  }
+
+  .js .hero.hero-ready .hero-video {
+    transition-delay: 160ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero-copy,
+    .js .hero-work,
+    .js .hero-video {
+      transform: none;
+    }
+
+    .js .hero.hero-ready .hero-copy,
+    .js .hero.hero-ready .hero-work,
+    .js .hero.hero-ready .hero-video {
+      transition: opacity 500ms ease !important;
+    }
+  }
+
+  @media print {
+    .hero-grid {
+      display: block;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    .hero-role {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .hero-description {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .hero-meta {
+      margin-top: 0.75rem;
+    }
   }
 </style>
 
 <script is:inline>
   (function () {
+    const hero = document.querySelector(".hero");
+    if (hero) {
+      requestAnimationFrame(() => {
+        window.setTimeout(() => hero.classList.add("hero-ready"), 250);
+      });
+    }
+
     const video = document.getElementById("hero-video");
-    if (!video) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      video.removeAttribute("autoplay");
-      video.pause();
-    }
-
-    const initialLang = () => {
-      try {
-        if (localStorage.getItem("portfolio-lang") === "en") return "en";
-      } catch (e) {}
-      return document.documentElement.lang === "en" ? "en" : "es";
-    };
-
-    const apply = (lang) => {
-      const src = lang === "en" ? video.dataset.srcEn : video.dataset.srcEs;
-      const poster = lang === "en" ? video.dataset.posterEn : video.dataset.posterEs;
-      if (poster) video.setAttribute("poster", poster);
-      if (!src || video.getAttribute("src") === src) return;
-      video.setAttribute("src", src);
-      video.load();
-      if (reduceMotion) return;
-      video.play().catch(() => {});
-      const resume = () => {
-        video.play().catch(() => {});
-        video.removeEventListener("canplay", resume);
+    if (video) {
+      const initialLang = () => {
+        try {
+          if (localStorage.getItem("portfolio-lang") === "en") return "en";
+        } catch (e) {}
+        return document.documentElement.lang === "en" ? "en" : "es";
       };
-      video.addEventListener("canplay", resume);
-    };
 
-    apply(initialLang());
-    if (!reduceMotion) {
-      video.addEventListener("canplay", () => video.play().catch(() => {}), { once: true });
+      const applyVideoLang = (lang) => {
+        const src = lang === "en" ? video.dataset.srcEn : video.dataset.srcEs;
+        const poster = lang === "en" ? video.dataset.posterEn : video.dataset.posterEs;
+        if (poster && video.getAttribute("poster") !== poster) video.setAttribute("poster", poster);
+        if (src && video.getAttribute("src") !== src) {
+          video.setAttribute("src", src);
+          video.load();
+        }
+      };
+
+      applyVideoLang(initialLang());
+      window.addEventListener("langchange", (event) => {
+        applyVideoLang(event?.detail?.lang === "en" ? "en" : "es");
+      });
     }
+
+    document.querySelectorAll("[data-hero-project]").forEach((element) => {
+      element.addEventListener("click", () => {
+        const projectName = element.getAttribute("data-hero-project");
+        if (projectName) {
+          window.dispatchEvent(new CustomEvent("open-project-modal", { detail: { projectName } }));
+        }
+      });
+    });
 
     window.addEventListener("langchange", (event) => {
-      apply(event?.detail?.lang === "en" ? "en" : "es");
+      const lang = event?.detail?.lang === "en" ? "en" : "es";
+      document.querySelectorAll("[data-hero-role]").forEach((element) => {
+        const role = element.getAttribute("data-hero-role");
+        if (role && window.__LH) {
+          element.textContent = window.__LH.roleLabel(role, lang);
+        }
+      });
     });
   })();
 </script>

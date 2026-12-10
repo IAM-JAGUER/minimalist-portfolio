@@ -1,33 +1,98 @@
 ---
 import { basics } from "@cv";
-const { name, image, location } = basics;
+import ArrowUpRight from "@/icons/ArrowUpRight.astro";
+
+const { name, image, location, profiles, email } = basics;
 const { city, countryCode } = location;
+const year = new Date().getFullYear();
 ---
 
-<footer class="w-full bg-slate-950/60 backdrop-blur-xl border-t border-white/5 no-print">
-  <div class="max-w-[800px] mx-auto flex flex-col items-center gap-6 pt-10 pb-10 px-6">
-    <a href="#section1" class="group flex items-center gap-3 transition-transform duration-700 ease-out hover:scale-110 hover:rotate-2 will-change-transform">
-      <div class="relative" style="filter:drop-shadow(var(--logo-glow));transition:filter 0.5s">
-        <div class="absolute -inset-2 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-lg blur opacity-0 group-hover:opacity-40 transition-all duration-500" style="filter:drop-shadow(var(--logo-glow-hover))"></div>
-        <img src={image} alt={name} width="64" height="64" loading="lazy" decoding="async" class="relative w-14 h-14 sm:w-16 sm:h-16 object-contain" />
+<footer class="site-footer w-full border-t no-print">
+  <div class="mx-auto flex max-w-[1120px] flex-col gap-8 px-6 py-10 sm:px-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <a href="#section1" class="flex items-center transition-opacity duration-200 hover:opacity-75">
+        <img
+          src={image}
+          alt={name}
+          width="686"
+          height="270"
+          loading="lazy"
+          decoding="async"
+          class="brand-logo h-10 w-auto sm:h-12"
+        />
+      </a>
+
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        {email && (
+          <a href={`mailto:${email}`} class="footer-link">
+            Email
+            <ArrowUpRight />
+          </a>
+        )}
+        {profiles.map(({ network, url }) => (
+          <a href={url} target="_blank" rel="noopener noreferrer" class="footer-link">
+            {network}
+            <ArrowUpRight />
+          </a>
+        ))}
       </div>
-    </a>
+    </div>
 
-    <nav aria-label="Navegación del pie de página">
-      <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
-        <li><a href="#section1" class="hover:text-cyan-400 transition-colors" data-i18n="nav.home">Inicio</a></li>
-        <li><a href="#section2" class="hover:text-cyan-400 transition-colors" data-i18n="nav.projects">Proyectos</a></li>
-        <li><a href="#section3" class="hover:text-cyan-400 transition-colors" data-i18n="nav.experience">Experiencia</a></li>
-        <li><a href="#section4" class="hover:text-cyan-400 transition-colors" data-i18n="nav.certifications">Certificaciones</a></li>
-        <li><a href="#section5" class="hover:text-cyan-400 transition-colors" data-i18n="nav.about">Acerca</a></li>
-        <li><a href="#section6" class="hover:text-cyan-400 transition-colors" data-i18n="nav.contact">Contacto</a></li>
-      </ul>
-    </nav>
-
-    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 text-center flex items-center gap-2">
-      <span>&copy; {new Date().getFullYear()} {name}</span>
-      <span class="text-amber-500" aria-hidden="true">•</span>
-      <span>{city}, {countryCode}</span>
-    </p>
+    <div class="flex flex-col gap-3 border-t pt-5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between" style="border-color: var(--border-color)">
+      <p class="m-0">
+        &copy; {year} {name}
+        <span aria-hidden="true">·</span>
+        {city}, {countryCode}
+      </p>
+      <a href="#section1" class="footer-top">
+        <span data-i18n="footer.top">Volver arriba</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"></path>
+          <path d="M5 12l7-7 7 7"></path>
+        </svg>
+      </a>
+    </div>
   </div>
 </footer>
+
+<style>
+  .footer-link,
+  .footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.75rem;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .footer-link {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .footer-link:hover {
+    color: var(--accent-color);
+  }
+
+  .footer-top {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .footer-top:hover {
+    color: var(--text-primary);
+  }
+
+  .footer-link svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .footer-link:hover svg {
+    color: var(--accent-color);
+  }
+</style>
