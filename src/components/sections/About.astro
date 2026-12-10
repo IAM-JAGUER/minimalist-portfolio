@@ -171,6 +171,37 @@ const aiItems = [
   }
 
   @media print {
+    .about {
+      gap: 1.5rem !important;
+    }
+
+    .about-summary {
+      font-size: 1rem !important;
+      line-height: 1.5 !important;
+    }
+
+    .about-stack-row {
+      padding: 0.5rem 0 !important;
+    }
+
+    .about-ai {
+      padding-top: 1rem !important;
+    }
+
+    .about-ai-summary {
+      font-size: 0.88rem !important;
+      line-height: 1.5 !important;
+    }
+
+    .about-ai-list {
+      gap: 0.35rem !important;
+    }
+
+    .about-ai-list li {
+      font-size: 0.85rem !important;
+      line-height: 1.5 !important;
+    }
+
     .about-summary,
     .about-heading,
     .about-stack-label,
@@ -184,6 +215,18 @@ const aiItems = [
     .about-stack-row,
     .about-ai {
       border-color: #ddd;
+    }
+
+    .about-heading {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .about-block,
+    .about-stack-row,
+    .about-ai-list li {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .about-ai-list li::before {

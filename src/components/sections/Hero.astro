@@ -3,7 +3,7 @@ import { basics, hero, projects } from "@cv";
 import Section from "@/components/Section.astro";
 import { getRole, roleLabel } from "@/lib/shared.js";
 
-const { name, location, profiles } = basics;
+const { name, location, profiles, email, phone } = basics;
 const { city, region, countryCode } = location;
 const { title, subtitle, description } = hero;
 
@@ -50,6 +50,30 @@ const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || 
               ))}
             </span>
           )}
+        </div>
+
+        <div class="hero-print-header">
+          <p class="hero-print-line">
+            <span>{city}, {region}, {countryCode}</span>
+            {email && <span aria-hidden="true">·</span>}
+            {email && <a href={`mailto:${email}`}>{email}</a>}
+            {phone && <span aria-hidden="true">·</span>}
+            {phone && <a href={`tel:${phone}`}>{phone}</a>}
+          </p>
+          {socialProfiles.length > 0 && (
+            <p class="hero-print-line">
+              {socialProfiles.map(({ network, url }, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true">·</span>}
+                  <span>{network}: {url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                </>
+              ))}
+            </p>
+          )}
+          <p class="hero-print-status">
+            <span class="hero-status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.available">Disponible para proyectos</span>
+          </p>
         </div>
       </div>
 
@@ -244,6 +268,10 @@ const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || 
     color: var(--accent-color);
   }
 
+  .hero-print-header {
+    display: none;
+  }
+
   .hero-social {
     display: inline-flex;
     align-items: center;
@@ -413,6 +441,12 @@ const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || 
       display: block;
     }
 
+    .js .hero-copy,
+    .hero-copy {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
     .hero-title {
       font-size: 2rem;
       line-height: 1.1;
@@ -430,7 +464,35 @@ const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || 
     }
 
     .hero-meta {
-      margin-top: 0.75rem;
+      display: none !important;
+    }
+
+    .hero-print-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.9rem;
+      color: #000;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .hero-print-line,
+    .hero-print-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.5rem;
+      margin: 0;
+    }
+
+    .hero-print-line a {
+      color: #000;
+      text-decoration: none;
+    }
+
+    .hero-print-status .hero-status-dot {
+      background: #000;
     }
   }
 </style>

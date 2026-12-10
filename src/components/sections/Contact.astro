@@ -9,7 +9,7 @@ const whatsappNumber = phone?.replace(/[^\d]/g, "").replace(/^\+/, "") || "";
 const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
 ---
 
-<Section title="Contacto" id="section6" i18n="section.contact">
+<Section title="Contacto" id="section6" i18n="section.contact" noPrint>
   <div class="hidden print:flex print:flex-col print:gap-3 print:text-sm print:text-gray-800 print:font-medium">
     {email && (
       <p class="flex items-center gap-3">

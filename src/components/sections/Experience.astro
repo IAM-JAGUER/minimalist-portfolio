@@ -151,9 +151,18 @@ const formatDate = (value: string) => {
 
   @media print {
     .experience-item {
+      padding: 1.1rem 0;
       border-color: #ddd;
       break-inside: avoid;
       page-break-inside: avoid;
+    }
+
+    .experience-item:first-child {
+      padding-top: 0;
+    }
+
+    .experience-highlights {
+      gap: 0.35rem;
     }
 
     .experience-company,

@@ -407,12 +407,18 @@ const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}
 
   @media print {
     .cert-summary {
+      justify-content: flex-start !important;
       color: #000 !important;
+    }
+
+    .cert-grid {
+      gap: 0.6rem !important;
     }
 
     .cert-card {
       break-inside: avoid;
       page-break-inside: avoid;
+      padding: 0.85rem;
       border-color: #ddd;
       background: none;
     }
@@ -439,6 +445,17 @@ const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}
       background: none;
     }
 
+    .cert-card-name {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+    }
+
+    .cert-year-head {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
     .cert-more {
       max-height: none !important;
       opacity: 1 !important;
@@ -452,7 +469,24 @@ const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}
 
     .cert-row {
       grid-template-columns: auto minmax(0, 1fr) auto auto;
+      padding: 0.45rem 0.35rem;
       border-color: #ddd;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .cert-row-name {
+      font-size: 0.78rem !important;
+    }
+
+    .cert-row-issuer,
+    .cert-row-date {
+      font-size: 0.7rem !important;
+    }
+
+    .cert-list li {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .cert-row-name {
