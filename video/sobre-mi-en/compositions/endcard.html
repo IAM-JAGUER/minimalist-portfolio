@@ -17,6 +17,26 @@
       -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 85%);
       mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 85%);
     }
+    .ec-portrait {
+      position: absolute;
+      left: 50%;
+      top: 88px;
+      transform: translateX(-50%);
+      width: 168px;
+      height: 168px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #0891b2;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    }
+    .ec-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
     .ec-wrap {
       position: absolute;
       left: 0;
@@ -107,6 +127,7 @@
   </style>
   <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
     <div class="ec-grid"></div>
+    <div class="ec-portrait" id="ec-portrait"><img src="assets/images/portrait.jpg" alt="Ioan Andrés Muñoz" /></div>
     <div class="ec-wrap">
       <div class="ec-logo" id="ec-logo">
         <img src="assets/images/logo.png" alt="IAM — Ioan Andrés Muñoz" />
@@ -141,6 +162,12 @@
         name.appendChild(span);
       });
 
+      tl.fromTo(
+        "#ec-portrait",
+        { opacity: 0, y: 10, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" },
+        0.05,
+      );
       tl.fromTo(
         "#ec-logo",
         { opacity: 0, y: 20, scale: 1.04 },

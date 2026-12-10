@@ -10,16 +10,16 @@
 
 ## Medido y mirado
 
-- `hyperframes check`: lint, runtime, layout, motion, contraste y audio sin errores ni warnings de contrato. Quedan 2 warnings de craft, abajo explicados.
+- `hyperframes check`: lint, runtime, layout, motion, contraste y audio sin issues. Render final de 32,5 s (ES/EN) y póster extraído a los 5 s.
 - Snapshots de las 8 escenas, los 7 empalmes y la hoja a 360 px; frames de revisión del MP4 final. ffprobe: H.264, 1920×1080, 30 fps, 32,5 s, sin pista de audio. El cambio ES/EN se probó con navegador: `src`, `poster` y `aria-label` cambian y el video vuelve a reproducirse.
 - El sonido no existe por diseño; nadie lo escuchó porque no hay mezcla.
 - `npm run build`: `astro check` 0 errores y `astro build` completo; el MP4 y el póster quedan en `dist/videos/`.
 
 ## Punto más débil
 
-La tarjeta de Silueta Pro: la captura real es el editor vacío y es muy oscura; se separó con borde cian. Con más tiempo capturaría un estado con una imagen ya procesada (el resultado del producto), que además probaría el procesamiento en servidor.
+La captura de Comunidad Raid Dominion ya incluye texto promocional en español dentro de la imagen; convive con los rótulos del video, pero en la versión inglesa el contraste de idiomas se nota. El retrato del intro y del cierre refuerza la autoría; el fondo blanco se resolvió con marco y anillo cian.
 
-## Warnings que se conservan
+## Notas de entrega
 
-- `film_silent`: el video es un bucle mudo para la sección; no hay fuente de música disponible en esta sesión. Se puede añadir una pista y re-renderizar si se quiere.
-- `line_unread` en "Defensa de la Ciudadela": el rótulo dura 0,75 s dentro del montaje rápido; es un tease deliberado y el proyecto completo está a un clic en la sección Proyectos.
+- El film se mantiene mudo por diseño para el autoplay del hero.
+- Check final sin issues; render ES/EN de 32,5 s y póster extraído a los 5 s.

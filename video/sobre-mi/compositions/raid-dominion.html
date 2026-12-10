@@ -7,7 +7,7 @@
       background: #020617;
       font-family: "Inter", sans-serif;
     }
-    .si-grid {
+    .rd-grid {
       position: absolute;
       inset: 0;
       background-image:
@@ -17,13 +17,13 @@
       -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 85%);
       mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 20%, transparent 85%);
     }
-    .si-vignette {
+    .rd-vignette {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.28) 100%);
     }
-    .si-card {
+    .rd-card {
       position: absolute;
       left: 584px;
       top: 126px;
@@ -35,30 +35,30 @@
       box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 60px rgba(6, 182, 212, 0.08);
       background: #0b1220;
     }
-    .si-move {
+    .rd-move {
       position: absolute;
       inset: 0;
       transform-origin: center center;
     }
-    .si-move img {
+    .rd-move img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .si-text {
+    .rd-text {
       position: absolute;
       left: 96px;
       top: 0;
       height: 100%;
-      width: 488px;
+      width: 500px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
     }
-    .si-eyebrow {
+    .rd-eyebrow {
       margin-bottom: 16px;
       font-size: 28px;
       font-weight: 800;
@@ -66,30 +66,30 @@
       text-transform: uppercase;
       color: #22d3ee;
     }
-    .si-name {
-      font-size: 92px;
+    .rd-name {
+      font-size: 64px;
       font-weight: 900;
       letter-spacing: -0.04em;
-      line-height: 1;
+      line-height: 1.02;
       color: #ffffff;
     }
-    .si-line {
+    .rd-line {
       margin-top: 20px;
       font-size: 38px;
       font-weight: 600;
       line-height: 1.3;
       color: #cbd5e1;
     }
-    .si-line .w {
+    .rd-line .w {
       display: inline-block;
     }
-    .si-chips {
+    .rd-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 30px;
     }
-    .si-chip {
+    .rd-chip {
       padding: 10px 18px;
       border-radius: 12px;
       border: 1px solid;
@@ -98,54 +98,43 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .si-chip.sky {
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.3);
+    .rd-chip.rose {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.3);
     }
-    .si-chip.emerald {
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-    .si-chip.amber {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-    .si-flood {
+    .rd-flood {
       position: absolute;
       inset: 0;
       z-index: 40;
       background: #06b6d4;
     }
   </style>
-  <div id="root" data-composition-id="silueta" data-width="1920" data-height="1080">
-    <div class="si-grid"></div>
-    <div class="si-vignette"></div>
-    <div class="si-card" id="si-card">
-      <div class="si-move" id="si-move">
-        <img src="assets/images/siluetapro.webp" alt="Silueta Pro" />
+  <div id="root" data-composition-id="raid-dominion" data-width="1920" data-height="1080">
+    <div class="rd-grid"></div>
+    <div class="rd-vignette"></div>
+    <div class="rd-card" id="rd-card">
+      <div class="rd-move" id="rd-move">
+        <img src="assets/images/rdtCommunity.avif" alt="Comunidad Raid Dominion" />
       </div>
     </div>
-    <div class="si-text">
-      <div class="si-eyebrow" id="si-eyebrow">Server + images</div>
-      <div class="si-name" id="si-name">Silueta Pro</div>
-      <div class="si-line" id="si-line">Backgrounds removed on the server</div>
-      <div class="si-chips" id="si-chips">
-        <span class="si-chip sky">Astro</span>
-        <span class="si-chip emerald">Node</span>
-        <span class="si-chip emerald">Sharp</span>
-        <span class="si-chip amber">Redis</span>
+    <div class="rd-text">
+      <div class="rd-eyebrow" id="rd-eyebrow">Comunidad · WoW</div>
+      <div class="rd-name" id="rd-name">Comunidad<br />Raid Dominion</div>
+      <div class="rd-line" id="rd-line">Comunidad, Discord y streaming</div>
+      <div class="rd-chips" id="rd-chips">
+        <span class="rd-chip rose">Discord</span>
+        <span class="rd-chip rose">Twitch</span>
+        <span class="rd-chip rose">YouTube</span>
       </div>
     </div>
-    <div class="si-flood" id="si-flood"></div>
+    <div class="rd-flood" id="rd-flood"></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
 
-      const line = document.getElementById("si-line");
+      const line = document.getElementById("rd-line");
       const words = line.textContent.trim().split(/\s+/);
       line.textContent = "";
       words.forEach(function (word, index) {
@@ -156,34 +145,34 @@
       });
 
       tl.fromTo(
-        "#si-card",
+        "#rd-card",
         { opacity: 0, y: 90, scale: 0.985 },
         { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" },
         0.15,
       );
-      tl.fromTo("#si-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.35);
+      tl.fromTo("#rd-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.35);
       tl.fromTo(
-        "#si-name",
+        "#rd-name",
         { opacity: 0, y: 24 },
         { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" },
         0.4,
       );
       tl.fromTo(
-        "#si-line .w",
+        "#rd-line .w",
         { opacity: 0, filter: "blur(6px)" },
         { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out", stagger: 0.05 },
         0.6,
       );
       tl.fromTo(
-        "#si-chips .si-chip",
+        "#rd-chips .rd-chip",
         { opacity: 0, y: 14 },
         { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 },
         0.95,
       );
-      tl.fromTo("#si-move", { scale: 1 }, { scale: 1.035, duration: 3.8, ease: "none" }, 0.8);
-      tl.fromTo("#si-flood", { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "power3.in" }, 4.2);
+      tl.fromTo("#rd-move", { scale: 1 }, { scale: 1.035, duration: 3.8, ease: "none" }, 0.8);
+      tl.fromTo("#rd-flood", { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "power3.in" }, 4.2);
 
-      window.__timelines["silueta"] = tl;
+      window.__timelines["raid-dominion"] = tl;
     })();
   </script>
 </template>
