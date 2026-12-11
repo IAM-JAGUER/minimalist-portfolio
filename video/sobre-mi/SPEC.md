@@ -43,7 +43,7 @@ SHOTS:
 - 11,50–16,50 LingoCraft: tarjeta a la izquierda (x 96, 1180×787), texto a la derecha; línea "Idiomas con XP, roles y suscripciones"; chips React, Supabase, PayPal; salida fundida.
 - 16,50–21,50 Comunidad Raid Dominion: tarjeta a la derecha; línea "Comunidad, Discord y streaming"; chips Discord, Twitch, YouTube; a 20,7 una inundación cian llena el cuadro.
 - 21,50–25,00 CTA: la inundación cian se retira; retrato a la derecha; eyebrow "TRABAJEMOS JUNTOS"; claim "Hablemos de / tu proyecto" (120 px, "proyecto" en cian); línea "Respondo en menos de 24 horas."; pill cian "Contactarme"; línea "Disponible para nuevos proyectos"; salida a la izquierda. En inglés: "LET'S WORK TOGETHER", "Let's talk about / your project", "I reply within 24 hours.", "Contact me", "Available for new projects".
-- 25,00–28,50 mosaico 3×3 a sangre con las 9 capturas; franja inferior con "7+ años de experiencia · 9 proyectos reales"; a 28,1 el papel inunda desde abajo.
+- 25,00–28,50 mosaico 3×3 a sangre con las 9 capturas; franja inferior con "1+ año de experiencia profesional · 9 proyectos reales"; a 28,1 el papel inunda desde abajo.
 - 28,50–32,50 tarjeta final sobre papel: retrato circular, logo IAM, nombre, rol, barra cian, GitHub y LinkedIn, "Disponible para proyectos"; todo aterriza antes de 30,6 y sostiene hasta el final.
 
 BANNED: fondo-void con elementos pequeños flotando; glow/neón/partículas; degradados púrpura-azul; papel crema + serif itálica + etiquetas mono numeradas; todo centrado y fundido a la vez; tarjetas flotantes en 3D; tres tarjetas en fila; título sobre captura atenuada; logo en la esquina; UI inventada; fechas inventadas; cualquier texto que se mueva después de aterrizar.

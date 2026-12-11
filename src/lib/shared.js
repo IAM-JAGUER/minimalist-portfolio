@@ -62,10 +62,17 @@ export function techColor(t) {
   return 'text-slate-400 bg-slate-700/50 border-slate-600/50';
 }
 
-export function formatDuration(startDate, endDate, t) {
-  const s = new Date(startDate);
-  const e = endDate ? new Date(endDate) : new Date();
-  const md = (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth());
+function parseDate(value) {
+  const [year, month, day] = String(value).split("-").map(Number);
+  return new Date(year, (month || 1) - 1, day || 1);
+}
+
+export function formatDuration(startDate, endDate, t, durationMonths) {
+  const s = parseDate(startDate);
+  const e = endDate ? parseDate(endDate) : new Date();
+  const md = typeof durationMonths === "number"
+    ? durationMonths
+    : (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth());
   const y = Math.floor(md / 12);
   const m = md % 12;
   let str = "";

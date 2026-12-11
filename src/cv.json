@@ -5,7 +5,7 @@
     "image": "logo.png",
     "email": "jaguerx88@gmail.com",
     "phone": "(+57) 317-868-4451",
-    "summary": "Desarrollador Fullstack con más de 7 años construyendo aplicaciones web, desde interfaces en React hasta APIs y bases de datos. Especializado en productos SaaS, sistemas multiusuario y despliegues con Supabase, Astro y Node.js.",
+    "summary": "Desarrollador Fullstack con experiencia construyendo aplicaciones web, desde interfaces en React hasta APIs y bases de datos. Especializado en productos SaaS, sistemas multiusuario y despliegues con Supabase, Astro y Node.js.",
     "location": {
       "city": "Pitalito",
       "countryCode": "CO",
@@ -38,29 +38,31 @@
   },
   "work": [
     {
-      "name": "Desarrollador Fullstack Independiente",
-      "position": "Fullstack Developer",
-      "startDate": "2019-07-01",
-      "endDate": null,
-      "highlights": [
-        "Diseño y desarrollo de aplicaciones web con React, TypeScript, Astro y Node.js, desde la definición de funcionalidades hasta el despliegue.",
-        "Construcción de plataformas SaaS con autenticación, roles y permisos usando Supabase Auth y Row Level Security.",
-        "Desarrollo e integración de APIs REST y servicios externos para conectar interfaces con el backend.",
-        "Implementación de suscripciones y procesamiento de pagos con PayPal y Stripe.",
-        "Gestión de repositorios, entornos y despliegues con GitHub y Netlify, incluyendo funciones server-side para imágenes, automatización e IA."
-      ]
-    },
-    {
       "name": "CLAROS SOLUCIONES",
       "position": "Frontend Developer",
-      "startDate": "2019-10-14",
-      "endDate": "2023-01-31",
+      "startDate": "2025-03-01",
+      "endDate": "2026-07-31",
+      "durationMonths": 17,
       "highlights": [
         "Desarrollé interfaces web con React y componentes reutilizables orientados a las necesidades de los usuarios.",
         "Colaboré en la evolución de aplicaciones web, integrando interfaces con servicios del backend.",
         "Mejoré la estructura de componentes y la mantenibilidad del código.",
         "Implementé funcionalidades interactivas adaptadas a distintos dispositivos y tamaños de pantalla.",
         "Resolví incidencias y ajustes funcionales durante el desarrollo y mantenimiento."
+      ]
+    },
+    {
+      "name": "Desarrollador Fullstack Independiente",
+      "position": "Fullstack Developer",
+      "startDate": "2023-10-01",
+      "endDate": null,
+      "hideDuration": true,
+      "highlights": [
+        "Diseño y desarrollo de aplicaciones web con React, TypeScript, Astro y Node.js, desde la definición de funcionalidades hasta el despliegue.",
+        "Construcción de plataformas SaaS con autenticación, roles y permisos usando Supabase Auth y Row Level Security.",
+        "Desarrollo e integración de APIs REST y servicios externos para conectar interfaces con el backend.",
+        "Implementación de suscripciones y procesamiento de pagos con PayPal y Stripe.",
+        "Gestión de repositorios, entornos y despliegues con GitHub y Netlify, incluyendo funciones server-side para imágenes, automatización e IA."
       ]
     }
   ],
