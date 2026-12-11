@@ -5,7 +5,8 @@ const widthClass = wide ? "max-w-[1120px]" : "max-w-[800px]";
 
 <section
   class:list={[
-    "section w-full mx-auto px-6 sm:px-8 pt-24 pb-20",
+    "section w-full mx-auto px-6 sm:px-8 pb-20",
+    title ? "pt-16 sm:pt-20" : "pt-24",
     widthClass,
     full && "min-h-screen",
     !reveal && "no-reveal",
@@ -14,7 +15,7 @@ const widthClass = wide ? "max-w-[1120px]" : "max-w-[800px]";
   id={id}
 >
   {title && (
-    <div class="section-heading mb-12 mt-4 flex flex-col items-center">
+    <div class="section-heading mb-12 flex flex-col items-center">
       <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n={i18n}>
         {title}
       </h2>
