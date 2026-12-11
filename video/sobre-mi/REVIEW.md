@@ -2,7 +2,7 @@
 
 ## Llamadas creativas
 
-- Capturas reales de los proyectos como héroe; cero UI inventada. El film va del montaje a tres casos y cierra con el stack y el mosaico de los 9 proyectos.
+- Capturas reales de los proyectos como héroe; cero UI inventada. El film va del montaje a tres casos, un CTA para clientes y el mosaico de los 9 proyectos.
 - Paleta exacta del portafolio (tema oscuro #020617, cian #06b6d4) y tarjeta final en el tema claro #f8fafc para que el logo IAM real se lea.
 - Español, 32,5 s, 1920×1080 a 30 fps, con pista «Signal» y controles en el hero, en el lugar que ocupaba el logo (tarjeta 16:9).
 - Variante en inglés en `video/sobre-mi-en` (`sobre-mi-en.mp4`); el toggle ES/EN del sitio cambia fuente, póster y aria-label.

@@ -5,11 +5,11 @@ Película de presentación personal para el hero del portafolio (ocupa el lugar 
 
 ## Recomendada — "El producto completo"
 
-**Dispositivo:** la captura real del producto como héroe; **forma:** cortes secos y wipes con causa sobre un solo escenario. El visitante ve cuatro productos reales a pantalla completa y luego tres de ellos se abren en detalle; la interfaz cede paso al stack y al servidor, y el film termina en el tema claro del portafolio con el logo IAM, el nombre y los enlaces. Es la que un extraño sigue y recuerda: cada pantalla es evidencia, no una tarjeta decorativa.
+**Dispositivo:** la captura real del producto como héroe; **forma:** cortes secos y wipes con causa sobre un solo escenario. El visitante ve cuatro productos reales a pantalla completa y luego tres de ellos se abren en detalle; la interfaz cede paso a una invitación a trabajar juntos, y el film termina en el tema claro del portafolio con el logo IAM, el nombre y los enlaces. Es la que un extraño sigue y recuerda: cada pantalla es evidencia, no una tarjeta decorativa.
 
 **Primeros dos segundos:** AgendaYa ocupa la pantalla completa; una franja sólida inferior ya muestra "AgendaYa / SaaS de citas". A los 0,75 s un corte seco trae LingoCraft; a los 1,5 s, Defensa de la Ciudadela; a los 2,25 s, Comunidad Raid Dominion.
 
-**Beats:** montaje de 4 pantallas → nombre, rol, retrato y foco → AgendaYa → LingoCraft → Comunidad Raid Dominion → stack "De la interfaz al servidor" → mosaico de 9 proyectos con "7+ años · 9 proyectos" → tarjeta final clara con logo, nombre y enlaces.
+**Beats:** montaje de 4 pantallas → nombre, rol, retrato y foco → AgendaYa → LingoCraft → Comunidad Raid Dominion → CTA "Hablemos de tu proyecto" → mosaico de 9 proyectos con "7+ años · 9 proyectos" → tarjeta final clara con logo, nombre y enlaces.
 
 **Look:** el tema oscuro exacto del portafolio: fondo #020617, rejilla cian al 6 %, Inter 900, capturas reales sin inventar UI, una franja cian como único acento y el tema claro #f8fafc al final. Sin brillos, sin partículas, sin tarjetas flotantes.
 
