@@ -2,7 +2,7 @@
 
 GOAL: que quien llega al hero recuerde que Ioan es un fullstack que construye productos completos y reales, y que abra GitHub o LinkedIn.
 
-OUTPUT: HyperFrames, 1920×1080, 30 fps, 32,5 s (975 frames). Bucle silencioso.
+OUTPUT: HyperFrames, 1920×1080, 30 fps, 32,5 s (975 frames). Pista musical «Signal», underscore cinematográfico/tech; el hero la reproduce con controles.
 
 TIME: 30 fps · 975 frames.
 - montaje 0,0–3,0
@@ -24,6 +24,8 @@ LOOK:
 - Tarjeta final: papel #f8fafc, tinta #0f172a, acento #0891b2, logo IAM real sobre papel.
 
 OBJECTS: capturas reales de AgendaYa, LingoCraft, Comunidad Raid Dominion, Defensa de la Ciudadela, Silueta Pro, Ruleta de la Fortuna, Colmillo de Acero y Gestor de Estudiantes; retrato del autor en intro y tarjeta final; logo IAM; iconos GitHub y LinkedIn del sitio. Cero UI inventada.
+
+SOUND: «Signal» (assets/audio/hero-theme.wav), 120 BPM, D menor con coda en F mayor. Base armónica estable: Dm–Bb–F–C (i–VI–III–VII), 4 s por acorde, bajo raíz-quinta cada 1 s y groove de medio tiempo sin reinicios. Tema de 8 compases (16 s) que se repite con octava; coda Bb–Gm–C–F (IV–ii–V–I) que resuelve en F a los 28,0 s. Pads de sierra cálidos, pluck FM tipo Rhodes, aire y reverb estéreo. Mezcla medida: −15,5 LUFS y −4,3 dBTP en el WAV y en el MP4 del hero.
 
 MOTION:
 - Entradas: expo.out/power4.out de 0,45–0,6 s; palabras con blur 8→0 px en 0,18 s, 0,07 s de separación; chips 0,06 s de stagger.

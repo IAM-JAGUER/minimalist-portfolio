@@ -13,7 +13,7 @@ Película de presentación personal para el hero del portafolio (ocupa el lugar 
 
 **Look:** el tema oscuro exacto del portafolio: fondo #020617, rejilla cian al 6 %, Inter 900, capturas reales sin inventar UI, una franja cian como único acento y el tema claro #f8fafc al final. Sin brillos, sin partículas, sin tarjetas flotantes.
 
-**Sonido:** sin audio; diseñado para reproducirse en bucle silencioso dentro de la sección. Las acciones visibles llevan el ritmo.
+**Sonido:** «Signal», underscore cinematográfico/tech a 120 BPM: base Dm–Bb–F–C (4 s por acorde), tema de 8 compases y coda IV–ii–V–I que resuelve en F mayor; pads cálidos, pluck FM, bajo raíz-quinta y groove estable. El hero lo reproduce con controles.
 
 ## Opción B — "La línea de tiempo"
 
