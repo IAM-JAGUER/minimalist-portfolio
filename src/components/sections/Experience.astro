@@ -22,7 +22,7 @@ const formatDate = (value: string) => {
 
 <Section title="Experiencia" id="section3" i18n="section.experience">
   <div id="experience-list" class="experience-list">
-    {work.map(({ name, position, startDate, endDate, durationMonths, hideDuration, startLabel, highlights }) => (
+    {work.map(({ name, position, startDate, endDate, durationMonths, hideDuration, highlights }) => (
       <article class="experience-item">
         <div class="experience-head">
           <div class="experience-title">
@@ -31,7 +31,7 @@ const formatDate = (value: string) => {
           </div>
           <div class="experience-dates">
             <span class="experience-period">
-              <time datetime={startDate}>{startLabel || formatDate(startDate)}</time>
+              <time datetime={startDate}>{formatDate(startDate)}</time>
               {" — "}
               {endDate ? <time datetime={endDate}>{formatDate(endDate)}</time> : "Actual"}
             </span>
