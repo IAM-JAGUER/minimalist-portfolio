@@ -103,7 +103,7 @@ html {
 }
 
 body {
-  background: var(--bg-body);
+  background: transparent;
   color: var(--text-primary);
 }
 

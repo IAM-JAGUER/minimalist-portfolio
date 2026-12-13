@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import Background3D from "@/components/Background3D.astro";
 import Hero from "@/components/sections/Hero.astro";
 import Projects from "@/components/sections/Projects.astro";
 import About from "@/components/sections/About.astro";
@@ -15,6 +16,7 @@ const { email, phone } = basics;
 ---
 
 <Layout title="Web Oficial">
+  <Background3D />
   <navbar id="main-nav" class="site-nav fixed top-0 left-0 w-full z-50">
     <div id="scroll-progress" class="scroll-progress absolute bottom-0 left-0 h-[2px] w-full origin-left transition-transform duration-300" style="transform:scaleX(0)" aria-hidden="true"></div>
     <nav class="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-6 py-2 sm:px-8">

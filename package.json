@@ -15,6 +15,7 @@
     "@supabase/supabase-js": "^2.103.2",
     "astro": "^4.4.15",
     "tailwindcss": "^3.4.10",
+    "three": "^0.187.0",
     "typescript": "^5.4.2"
   }
 }
