@@ -173,11 +173,12 @@ const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}
     background: var(--bg-surface);
     color: inherit;
     text-decoration: none;
-    transition: border-color 180ms ease;
+    transition: border-color 180ms ease, background-color 180ms ease;
   }
 
   .cert-card:hover {
     border-color: var(--text-tertiary);
+    background: var(--bg-surface-hover);
   }
 
   .cert-card-head {
@@ -538,5 +539,14 @@ const yearRange = years.length > 1 ? `${years[years.length - 1]} — ${years[0]}
         setLabel("certs.showLess");
       }
     });
+
+    var resizeFrame = 0;
+    window.addEventListener("resize", function () {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      window.cancelAnimationFrame(resizeFrame);
+      resizeFrame = window.requestAnimationFrame(function () {
+        more.style.maxHeight = more.scrollHeight + "px";
+      });
+    }, { passive: true });
   })();
 </script>

@@ -17,7 +17,7 @@ const { email, phone } = basics;
 
 <Layout title="Web Oficial">
   <Background3D />
-  <navbar id="main-nav" class="site-nav fixed top-0 left-0 w-full z-50">
+  <header id="main-nav" class="site-nav fixed top-0 left-0 w-full z-50">
     <div id="scroll-progress" class="scroll-progress absolute bottom-0 left-0 h-[2px] w-full origin-left transition-transform duration-300" style="transform:scaleX(0)" aria-hidden="true"></div>
     <nav class="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-6 py-2 sm:px-8">
       <!-- Logo -->
@@ -82,7 +82,7 @@ const { email, phone } = basics;
         <li><a href="#section6" class="nav-link block py-2 hover:text-cyan-400" data-i18n="nav.contact">Contacto</a></li>
       </ul>
     </nav>
-  </navbar>
+  </header>
 
   <main id="main-content" class="relative w-full max-w-[1120px] mx-auto">
     <Hero />
@@ -193,7 +193,10 @@ const { email, phone } = basics;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const saved = localStorage.getItem('portfolio-lang');
+    const readPreference = (key) => {
+      try { return localStorage.getItem(key); } catch { return null; }
+    };
+    const saved = readPreference('portfolio-lang');
     const btn = document.getElementById('lang-toggle');
     btn?.addEventListener('click', () => {
       const current = document.documentElement.lang === 'en' ? 'en' : 'es';
@@ -302,7 +305,7 @@ const { email, phone } = basics;
       themeBtn?.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
       try { localStorage.setItem('portfolio-theme', t); } catch {}
     }
-    const savedTheme = localStorage.getItem('portfolio-theme');
+    const savedTheme = readPreference('portfolio-theme');
     if (savedTheme === 'light' || (savedTheme !== 'dark' && window.matchMedia('(prefers-color-scheme: light)').matches)) {
       setTheme('light');
     } else {

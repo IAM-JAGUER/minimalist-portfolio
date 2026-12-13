@@ -201,6 +201,11 @@ const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
     font-size: 0.9rem;
     font-weight: 550;
     line-height: 1.4;
+    transition: color 180ms ease;
+  }
+
+  .contact-link:hover .contact-link-label {
+    color: var(--accent-color);
   }
 
   .contact-link-meta {

@@ -70,6 +70,7 @@ import { getRole, roleLabel } from "@/lib/shared.js";
     border: 1px solid var(--border-color);
     border-radius: 0.75rem;
     background: var(--bg-surface);
+    transition: border-color 180ms ease;
   }
 
   .project-media img {
@@ -84,6 +85,14 @@ import { getRole, roleLabel } from "@/lib/shared.js";
     .project-card:hover .project-media img {
       transform: scale(1.015);
     }
+
+    .project-card:hover .project-media {
+      border-color: var(--border-hover);
+    }
+  }
+
+  .project-card:focus-visible .project-media {
+    border-color: var(--accent-color);
   }
 
   .project-body {

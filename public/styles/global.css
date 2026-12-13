@@ -8,6 +8,7 @@
 
 :root,
 [data-theme="dark"] {
+  color-scheme: dark;
   --theme-color: #020617;
   --primary-color: #ffffff;
   --accent-color: #06b6d4;
@@ -66,6 +67,7 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]):not([data-theme="light"]) {
+    color-scheme: light;
     --theme-color: #f8fafc;
     --primary-color: #0f172a;
     --accent-color: #0e7490;
@@ -115,6 +117,10 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 section[id],
@@ -366,7 +372,7 @@ main[id] {
   .no-print,
   .skip-link,
   #project-modal,
-  navbar,
+  #main-nav,
   #scroll-progress,
   #section-navigation,
   button,
@@ -445,5 +451,3 @@ main[id] {
   }
 
 }
-
-

@@ -83,7 +83,7 @@ const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || 
           {featured.map((project) => {
             const role = getRole(project);
             return (
-              <button type="button" class="hero-work-item" data-hero-project={project.name}>
+              <button type="button" class="hero-work-item" data-hero-project={project.name} aria-haspopup="dialog">
                 <span class="hero-work-frame">
                   <img
                     src={`/gallery/project/${project.image}`}
@@ -311,6 +311,7 @@ const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || 
     border: 1px solid var(--border-color);
     border-radius: 0.75rem;
     background: var(--bg-surface);
+    transition: border-color 180ms ease;
   }
 
   .hero-work-frame img {
@@ -325,6 +326,14 @@ const socialProfiles = profiles.filter(({ network }) => network === "GitHub" || 
     .hero-work-item:hover .hero-work-frame img {
       transform: scale(1.015);
     }
+
+    .hero-work-item:hover .hero-work-frame {
+      border-color: var(--border-hover);
+    }
+  }
+
+  .hero-work-item:focus-visible .hero-work-frame {
+    border-color: var(--accent-color);
   }
 
   .hero-work-caption {

@@ -53,6 +53,17 @@
     opacity: 0.85;
   }
 
+  @media (min-width: 1280px) {
+    .bg-3d::before {
+      background: radial-gradient(
+        30% 36% at 84% 23%,
+        color-mix(in srgb, var(--accent-color) 9%, transparent),
+        transparent 72%
+      );
+      opacity: 0.72;
+    }
+  }
+
   .bg-3d canvas {
     position: absolute;
     inset: 0;

@@ -402,6 +402,10 @@ export async function initBackground3D(canvas) {
   let glowBase = 0.14;
   let baseZ = 9;
   let baseScale = 0.9;
+  let compactViewport = mobile;
+  let wideLayout = false;
+  let anchorCenterX = 0.84;
+  let anchorCenterY = 0.2;
 
   function readScroll() {
     const max = Math.max(
@@ -415,6 +419,8 @@ export async function initBackground3D(canvas) {
     const width = window.innerWidth;
     const height = window.innerHeight;
     const mobile = width < 768;
+    compactViewport = mobile;
+    wideLayout = width >= 1280;
     const dpr = Math.min(
       window.devicePixelRatio || 1,
       mobile ? 1.5 : bloomEnabled ? 1.6 : 1.8
@@ -432,7 +438,36 @@ export async function initBackground3D(canvas) {
 
     baseZ = mobile ? 10.6 : 9;
 
-    const targetPx = Math.max(width, height) * 0.25;
+    let targetPx = mobile
+      ? Math.min(width * 0.45, height * 0.22)
+      : Math.max(width, height) * 0.25;
+    if (wideLayout) {
+      const mainContent = document.getElementById("main-content");
+      const contentSection = mainContent?.querySelector(":scope > section");
+      const contentRight = contentSection
+        ? mainContent.getBoundingClientRect().right -
+          (Number.parseFloat(getComputedStyle(contentSection).paddingRight) || 0)
+        : width * 0.78;
+      const rightRail = Math.max(0, width - contentRight);
+      const rightInset = clamp(width * 0.025, 32, 48);
+      const contentGap = clamp(width * 0.015, 16, 24);
+
+      targetPx = Math.max(
+        48,
+        Math.min(width * 0.1, height * 0.18, rightRail - rightInset - contentGap)
+      );
+      anchorCenterX = 1 - (rightInset + targetPx / 2) / width;
+      const topInset = clamp(height * 0.1, 84, 112);
+      anchorCenterY = (topInset + targetPx / 2) / height;
+    } else if (mobile) {
+      const topInset = 80;
+      anchorCenterX = 0.84;
+      anchorCenterY = (topInset + targetPx / 2) / height;
+    } else {
+      anchorCenterX = 0.84;
+      anchorCenterY = 0.2;
+    }
+
     const nearZ = Math.max(4, baseZ - 1.2);
     const visibleWorld =
       2 * nearZ * Math.tan((camera.fov * Math.PI) / 360);
@@ -471,26 +506,28 @@ export async function initBackground3D(canvas) {
     }
 
     const calm = reducedMotion.matches;
-    const motion = calm ? 0.55 : 1;
-    const influence = calm ? 0.35 : 1;
-    const pointerInfluence = calm ? 0 : 1;
+    const motion = calm ? 0.55 : compactViewport ? 0.85 : 1;
+    const influence = calm ? 0.35 : compactViewport ? 0.42 : 1;
+    const pointerInfluence = calm || compactViewport ? 0 : 1;
     const damp = 1 - Math.exp(-5.2 * delta);
 
     current += (target - current) * damp;
 
     const progressDelta = target - lastTarget;
     lastTarget = target;
+    const maxScrollRate = compactViewport ? 0.6 : 1.5;
     const scrollRate = clamp(
       progressDelta / Math.max(delta, 0.016),
-      -1.5,
-      1.5
+      -maxScrollRate,
+      maxScrollRate
     );
     const spinTarget = scrollRate * 1.6 * influence;
     spinVelocity +=
       (spinTarget - spinVelocity) * (1 - Math.exp(-8 * delta));
     spin += spinVelocity * delta;
     spin *= Math.exp(-1.6 * delta);
-    spin = clamp(spin, -0.3, 0.3);
+    const maxSpin = compactViewport ? 0.12 : 0.3;
+    spin = clamp(spin, -maxSpin, maxSpin);
 
     smoothX += (pointerX - smoothX) * (1 - Math.exp(-3.2 * delta));
     smoothY += (pointerY - smoothY) * (1 - Math.exp(-3.2 * delta));
@@ -510,16 +547,19 @@ export async function initBackground3D(canvas) {
     dust.rotation.y = current * 0.35 * influence + spin * 0.18;
     dust.rotation.x = 0.05 + smoothY * 0.03 * pointerInfluence;
     dust.position.y = -current * 0.35 * influence;
-    camera.position.z = baseZ - current * 1.2 * influence;
-    camera.position.y = 0.15 + current * 0.45 * influence;
-    camera.position.x = -current * 0.18 * influence;
+    // Keep the mobile camera fixed; only the model orbits as the page scrolls.
+    const cameraInfluence = compactViewport ? 0 : influence;
+    camera.position.z = baseZ - current * 1.2 * cameraInfluence;
+    camera.position.y = 0.15 + current * 0.45 * cameraInfluence;
+    camera.position.x = -current * 0.18 * cameraInfluence;
     camera.lookAt(0, 0.05, 0);
     camera.updateMatrixWorld();
 
+    const pointerParallax = wideLayout ? 0.006 : 0.012;
     const anchorX =
-      0.84 + smoothX * 0.012 * pointerInfluence;
+      anchorCenterX + smoothX * pointerParallax * pointerInfluence;
     const anchorY =
-      0.2 - smoothY * 0.01 * pointerInfluence;
+      anchorCenterY - smoothY * pointerParallax * pointerInfluence;
     anchorNdc.set(anchorX * 2 - 1, 1 - anchorY * 2, 0.5);
     anchorNdc.unproject(camera);
     anchorDir.copy(anchorNdc).sub(camera.position).normalize();
